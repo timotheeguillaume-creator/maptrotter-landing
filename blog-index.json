@@ -1,10 +1,35 @@
 {
   "version": 1,
-  "updated": "2026-11-26",
+  "updated": "2026-12-02",
   "urlScheme": "B2-A",
   "urlPattern": "/blog/{slug}.html",
   "localeRule": "suffix optional: -fr / -en / -es (omit for default FR)",
   "posts": [
+    {
+      "slug": "locals-treffen-in-darwin",
+      "title": "Locals treffen in Darwin: Echte Kontakte statt Touristen-Bubble",
+      "description": "Erfahre, wie du in Darwin authentische Locals triffst. Tipps für entspannte Vibes, Night Markets und wie MapTrotter dir bei echten Begegnungen hilft.",
+      "excerpt": "Wer in Darwin wirklich mit Locals ins Gespräch kommen möchte, tauscht am besten die großen Hotel-Resorts gegen lokale Märkte, Community-Events und entspannte Ou",
+      "date": "2026-12-02",
+      "dateModified": "2026-12-02",
+      "locale": "de",
+      "city": "Darwin",
+      "cluster": "voyageur-rencontre-de",
+      "category": "Guides",
+      "tags": [
+        "Darwin",
+        "Australien",
+        "Locals treffen",
+        "Community",
+        "Reise-Tipps"
+      ],
+      "readingMinutes": 5,
+      "path": "/blog/locals-treffen-in-darwin.html",
+      "source": "/blog/posts/2026-12-02-locals-treffen-in-darwin.md",
+      "status": "published",
+      "image": "/splash.png",
+      "keywordId": "de-darwin-rencontre-meet-locals-01"
+    },
     {
       "slug": "coworking-nomades-digitaux-cairns",
       "title": "Où poser son ordinateur : coworking pour nomades digitaux à Cairns",

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-11-26",
+  "updated": "2026-12-02",
   "meta": {
     "product": "MapTrotter",
     "axes": {
@@ -250340,8 +250340,8 @@
       "spotType": null,
       "clusterId": "voyageur-rencontre-de",
       "priority": 5,
-      "usedCount": 0,
-      "lastUsed": null,
+      "usedCount": 1,
+      "lastUsed": "2026-12-02",
       "status": "active"
     },
     {
