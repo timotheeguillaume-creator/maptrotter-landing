@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-02",
+  "updated": "2026-12-04",
   "meta": {
     "product": "MapTrotter",
     "axes": {
@@ -208480,8 +208480,8 @@
       "spotType": null,
       "clusterId": "solo-sortir-soir-it",
       "priority": 5,
-      "usedCount": 0,
-      "lastUsed": null,
+      "usedCount": 1,
+      "lastUsed": "2026-12-04",
       "status": "active"
     },
     {
