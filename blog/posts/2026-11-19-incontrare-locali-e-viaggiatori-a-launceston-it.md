@@ -80,11 +80,7 @@ Vuoi scoprire i posti preferiti dalla community e condividere le tue tappe? [Ouv
       },
       "publisher": {
         "@type": "Organization",
-        "name": "MapTrotter",
-        "parentOrganization": {
-          "@type": "Organization",
-          "name": "Xwalk"
-        }
+        "name": "MapTrotter"
       },
       "image": "https://maptrotter.xyz/splash.png",
       "mainEntityOfPage": {

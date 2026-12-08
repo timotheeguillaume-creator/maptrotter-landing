@@ -67,11 +67,7 @@ Prêt à explorer les plus beaux panoramas de la côte ? [Ouvrir la carte](/) po
       },
       "publisher": {
         "@type": "Organization",
-        "name": "MapTrotter",
-        "parentOrganization": {
-          "@type": "Organization",
-          "name": "Xwalk"
-        }
+        "name": "MapTrotter"
       },
       "image": "https://maptrotter.xyz/splash.png",
       "mainEntityOfPage": {

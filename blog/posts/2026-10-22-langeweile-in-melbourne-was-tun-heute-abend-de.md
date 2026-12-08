@@ -89,11 +89,7 @@ Finde authentische Spots und verbinde dich mit Locals: [Karte öffnen](/)
       },
       "publisher": {
         "@type": "Organization",
-        "name": "MapTrotter",
-        "parentOrganization": {
-          "@type": "Organization",
-          "name": "Xwalk"
-        }
+        "name": "MapTrotter"
       }
     },
     {

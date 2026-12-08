@@ -71,11 +71,7 @@ Bereit für echte Begegnungen im Top End? [Entdecke die Karte](/) und finde auth
       },
       "publisher": {
         "@type": "Organization",
-        "name": "MapTrotter",
-        "parentOrganization": {
-          "@type": "Organization",
-          "name": "Xwalk"
-        }
+        "name": "MapTrotter"
       },
       "image": "https://maptrotter.xyz/splash.png",
       "mainEntityOfPage": {

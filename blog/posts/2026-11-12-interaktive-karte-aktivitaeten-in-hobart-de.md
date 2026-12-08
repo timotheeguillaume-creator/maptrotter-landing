@@ -90,11 +90,7 @@ Bereit für deine Entdeckungsreise durch Tasmanien? [Ouvrir la carte](/) und Hob
       },
       "publisher": {
         "@type": "Organization",
-        "name": "MapTrotter",
-        "parentOrganization": {
-          "@type": "Organization",
-          "name": "Xwalk"
-        }
+        "name": "MapTrotter"
       }
     },
     {

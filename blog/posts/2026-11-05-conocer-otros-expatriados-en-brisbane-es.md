@@ -81,11 +81,7 @@ La mejor opción es preguntar a quienes ya llevan un tiempo en la ciudad o consu
       },
       "publisher": {
         "@type": "Organization",
-        "name": "MapTrotter",
-        "parentOrganization": {
-          "@type": "Organization",
-          "name": "Xwalk"
-        }
+        "name": "MapTrotter"
       }
     },
     {

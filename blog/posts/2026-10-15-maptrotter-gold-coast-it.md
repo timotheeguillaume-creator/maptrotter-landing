@@ -82,11 +82,7 @@ Pronto a scoprire la costa con occhi diversi? [Apri la mappa interattiva](/) e g
       },
       "publisher": {
         "@type": "Organization",
-        "name": "MapTrotter",
-        "parentOrganization": {
-          "@type": "Organization",
-          "name": "Xwalk"
-        }
+        "name": "MapTrotter"
       },
       "image": "https://maptrotter.xyz/splash.png",
       "mainEntityOfPage": {

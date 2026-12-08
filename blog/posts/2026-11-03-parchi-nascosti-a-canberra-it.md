@@ -88,11 +88,7 @@ Vuoi scoprire altri angoli segreti segnalati da chi vive sul posto? [Ouvrir la c
       },
       "publisher": {
         "@type": "Organization",
-        "name": "MapTrotter",
-        "parentOrganization": {
-          "@type": "Organization",
-          "name": "Xwalk"
-        }
+        "name": "MapTrotter"
       }
     },
     {

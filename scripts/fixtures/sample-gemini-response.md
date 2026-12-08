@@ -108,10 +108,6 @@ Prêt à tester ce week-end ? [Ouvrir la carte](/) MapTrotter et repère deux ca
         "logo": {
           "@type": "ImageObject",
           "url": "https://maptrotter.xyz/favicon.png"
-        },
-        "parentOrganization": {
-          "@type": "Organization",
-          "name": "Xwalk"
         }
       },
       "mainEntityOfPage": {

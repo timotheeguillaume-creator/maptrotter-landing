@@ -81,7 +81,7 @@ Ne coupe jamais avant ce bloc. Ne l’omets jamais, même en brouillon court.
 
 Règles JSON-LD :
 - Fence exact : trois backticks puis `json-ld` (pas `json` seul si possible).
-- `BlogPosting` : headline, description, datePublished, dateModified, author (Organization « Équipe MapTrotter »), publisher (Organization « MapTrotter », parentOrganization « Xwalk »), image `https://maptrotter.xyz/splash.png`, mainEntityOfPage, inLanguage.
+- `BlogPosting` : headline, description, datePublished, dateModified, author (Organization « Équipe MapTrotter »), publisher (Organization « MapTrotter »), image `https://maptrotter.xyz/splash.png`, mainEntityOfPage, inLanguage.
 - `FAQPage` : au moins 3 Question/Answer alignées sur la section FAQ (mêmes questions).
 - `Place` si une ville est centrale.
 - `ItemList` **seulement** si tu listes un top N de spots (ListItem name + position) — sinon omets-le.

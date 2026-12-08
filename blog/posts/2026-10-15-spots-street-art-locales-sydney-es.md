@@ -92,11 +92,7 @@ No necesariamente. Aunque algunos murales de gran formato perduran por años, mu
       },
       "publisher": {
         "@type": "Organization",
-        "name": "MapTrotter",
-        "parentOrganization": {
-          "@type": "Organization",
-          "name": "Xwalk"
-        }
+        "name": "MapTrotter"
       }
     },
     {

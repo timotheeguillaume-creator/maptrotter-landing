@@ -97,11 +97,7 @@ Ready to explore Newcastle's hidden kitchens and share your favourite discoverie
       },
       "publisher": {
         "@type": "Organization",
-        "name": "MapTrotter",
-        "parentOrganization": {
-          "@type": "Organization",
-          "name": "Xwalk"
-        }
+        "name": "MapTrotter"
       }
     },
     {

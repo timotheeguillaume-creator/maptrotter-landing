@@ -83,11 +83,7 @@ Vuoi scoprire i posti più autentici frequentati stasera? [Ouvrir la carte](/) e
       },
       "publisher": {
         "@type": "Organization",
-        "name": "MapTrotter",
-        "parentOrganization": {
-          "@type": "Organization",
-          "name": "Xwalk"
-        }
+        "name": "MapTrotter"
       },
       "image": "https://maptrotter.xyz/splash.png"
     },

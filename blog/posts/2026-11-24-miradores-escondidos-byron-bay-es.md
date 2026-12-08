@@ -81,11 +81,7 @@ Sí, entre junio y noviembre, la elevación de estos miradores permite avistar b
       },
       "publisher": {
         "@type": "Organization",
-        "name": "MapTrotter",
-        "parentOrganization": {
-          "@type": "Organization",
-          "name": "Xwalk"
-        }
+        "name": "MapTrotter"
       }
     },
     {

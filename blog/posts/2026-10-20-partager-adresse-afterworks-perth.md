@@ -84,11 +84,7 @@ Prêt à faire découvrir ton coin préféré ? [Ouvrir la carte](/) et partage 
       },
       "publisher": {
         "@type": "Organization",
-        "name": "MapTrotter",
-        "parentOrganization": {
-          "@type": "Organization",
-          "name": "Xwalk"
-        }
+        "name": "MapTrotter"
       }
     },
     {

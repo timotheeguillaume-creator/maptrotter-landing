@@ -110,11 +110,7 @@ Want to see what is happening around you right now? [Open the map](/) to find au
       },
       "publisher": {
         "@type": "Organization",
-        "name": "MapTrotter",
-        "parentOrganization": {
-          "@type": "Organization",
-          "name": "Xwalk"
-        }
+        "name": "MapTrotter"
       },
       "image": "https://maptrotter.xyz/splash.png",
       "mainEntityOfPage": {

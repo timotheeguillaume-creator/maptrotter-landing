@@ -89,11 +89,7 @@ Ready to discover quiet corners and spontaneous meetups around the city? [Open t
       },
       "publisher": {
         "@type": "Organization",
-        "name": "MapTrotter",
-        "parentOrganization": {
-          "@type": "Organization",
-          "name": "Xwalk"
-        }
+        "name": "MapTrotter"
       }
     },
     {
