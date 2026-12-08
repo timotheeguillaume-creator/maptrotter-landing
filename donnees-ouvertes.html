@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="fr" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Données ouvertes — d’où viennent les données de la carte — MAPTROTTER</title>
+  <meta name="description" content="Les données ouvertes derrière la carte MapTrotter : OpenStreetMap (ODbL), GeoNames (CC BY 4.0) et les tuiles au format Protomaps. Ce qu’on en prend, leur licence, leur crédit." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://maptrotter.xyz/donnees-ouvertes.html" />
+  <link rel="alternate" hreflang="fr" href="https://maptrotter.xyz/donnees-ouvertes.html" />
+  <link rel="alternate" hreflang="en" href="https://maptrotter.xyz/open-data.html" />
+  <link rel="alternate" hreflang="x-default" href="https://maptrotter.xyz/open-data.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://maptrotter.xyz/donnees-ouvertes.html" />
+  <meta property="og:title" content="Données ouvertes — d’où viennent les données de la carte — MAPTROTTER" />
+  <meta property="og:description" content="Les données ouvertes derrière la carte MapTrotter : OpenStreetMap (ODbL), GeoNames (CC BY 4.0) et les tuiles au format Protomaps. Ce qu’on en prend, leur licence, leur crédit." />
+  <meta property="og:image" content="https://maptrotter.xyz/splash.png" />
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  <link rel="apple-touch-icon" href="/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/brand.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { darkMode: 'class', theme: { extend: { fontFamily: { sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'] } } } }
+  </script>
+  <style>
+    main a { color: #00E9FF; text-decoration: underline; text-underline-offset: 2px; }
+    main h2 { color: #fff; font-weight: 800; font-size: 1.25rem; margin-top: 0; }
+    main p, main li { color: #d1d5db; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-[#E2725B] selection:text-white">
+  <header class="max-w-6xl mx-auto w-full px-1.5 py-2 sm:p-6 flex flex-col sm:flex-row justify-between items-stretch sm:items-center gap-2 sm:gap-3 border-b border-white/10">
+    <a href="/" class="brand-splash-link group select-none outline-none focus:ring-2 focus:ring-[#E2725B] rounded-xl" aria-label="MapTrotter">
+      <img src="/splash.png" alt="MapTrotter" width="871" height="261" class="brand-splash brand-splash--home" />
+    </a>
+    <div class="self-end sm:self-auto shrink-0 flex gap-2">
+      <a href="/open-data.html" hreflang="en" lang="en" class="text-sm font-semibold text-white bg-[#1A222D] border border-white/20 px-4 py-2 rounded-xl hover:bg-[#242F3E] transition">English</a>
+      <a href="/" class="text-sm font-semibold text-white bg-[#1A222D] border border-white/20 px-4 py-2 rounded-xl hover:bg-[#242F3E] transition focus:outline-none focus:ring-2 focus:ring-[#E2725B]">← Accueil</a>
+    </div>
+  </header>
+
+  <main class="max-w-3xl mx-auto px-4 sm:px-6 py-12 flex-grow w-full space-y-8">
+    <h1 class="text-3xl sm:text-4xl font-black text-white mb-2 tracking-tight">Données ouvertes</h1>
+    <p class="text-sm text-gray-400 !mt-0">Dernière mise à jour : 8 décembre 2026. Texte provisoire, à valider par un juriste.</p>
+    <p class="text-sm sm:text-base">La carte de MapTrotter repose sur le travail de milliers de personnes qui ont décidé de partager leurs données. Voici, pour chaque source, ce qu’on en prend, sous quelle licence, et comment on la cite. C’est le même texte que dans l’app, Réglages, Crédits et licences.</p>
+
+    <section class="rounded-2xl border border-white/10 bg-[#1A222D] p-5 space-y-3">
+      <h2 class="!mt-0">OpenStreetMap</h2>
+      <p class="text-sm sm:text-base"><strong class="text-white">Ce qu’on en prend.</strong> Le dessin de la carte (routes, bâtiments, eaux, parcs) et les lieux que tu peux toucher : nom, genre, position et, quand ils existent, adresse et horaires. Nous gardons un extrait de la zone où l’app est ouverte (Australie, Nouvelle-Zélande, Indonésie), en lecture seule, dans une base à part.</p>
+      <p class="text-sm sm:text-base"><strong class="text-white">Licence.</strong> Open Database License (ODbL) 1.0.</p>
+      <p class="text-sm sm:text-base"><strong class="text-white">Crédit.</strong> « © OpenStreetMap contributors », avec un lien vers openstreetmap.org/copyright, visible sur la carte et sur la fiche d’un lieu qui montre une donnée OpenStreetMap.</p>
+      <p class="text-sm sm:text-base"><strong class="text-white">Source.</strong> <a href="https://www.openstreetmap.org/copyright" rel="noopener" target="_blank">www.openstreetmap.org/copyright</a> · <a href="https://opendatacommons.org/licenses/odbl/1-0/" rel="noopener" target="_blank">Texte de l’ODbL 1.0</a></p>
+    </section>
+
+    <section class="rounded-2xl border border-white/10 bg-[#1A222D] p-5 space-y-3">
+      <h2 class="!mt-0">GeoNames</h2>
+      <p class="text-sm sm:text-base"><strong class="text-white">Ce qu’on en prend.</strong> Les villes du monde de plus de 15 000 habitants et les localités d’Australie, pour la recherche de ville sur ton téléphone et les villes d’ancrage. Nous avons réduit les champs et la précision.</p>
+      <p class="text-sm sm:text-base"><strong class="text-white">Licence.</strong> Creative Commons Attribution 4.0 (CC BY 4.0).</p>
+      <p class="text-sm sm:text-base"><strong class="text-white">Crédit.</strong> « GeoNames », avec un lien vers geonames.org et la mention de la licence CC BY 4.0. Nous avons modifié les données : nous le disons.</p>
+      <p class="text-sm sm:text-base"><strong class="text-white">Source.</strong> <a href="https://www.geonames.org/about.html" rel="noopener" target="_blank">www.geonames.org/about.html</a> · <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener" target="_blank">Licence CC BY 4.0</a></p>
+    </section>
+
+    <section class="rounded-2xl border border-white/10 bg-[#1A222D] p-5 space-y-3">
+      <h2 class="!mt-0">Tuiles de carte au format Protomaps</h2>
+      <p class="text-sm sm:text-base"><strong class="text-white">Ce qu’on en prend.</strong> Notre fond de carte est servi par nos propres tuiles, fabriquées à partir des données d’OpenStreetMap avec les outils ouverts et le schéma de Protomaps. Les tuiles sont un fichier unique que nous hébergeons nous-mêmes.</p>
+      <p class="text-sm sm:text-base"><strong class="text-white">Licence.</strong> Les tuiles sont des données OpenStreetMap, donc ODbL, diffusées comme « œuvre produite » (Produced Work). Le code des outils Protomaps est sous licence BSD-3 et son dessin de carte sous CC0. Certaines couches annexes ont leur propre licence (par exemple ESA WorldCover, CC BY 4.0) : nous les créditons le jour où notre style les dessine.</p>
+      <p class="text-sm sm:text-base"><strong class="text-white">Crédit.</strong> « © OpenStreetMap », visible sur la carte, qui se replie en un bouton (i) menant à cette page et à l’écran Crédits. Protomaps est cité ici comme source des outils ; leur nom ne désigne pas notre service.</p>
+      <p class="text-sm sm:text-base"><strong class="text-white">Source.</strong> <a href="https://docs.protomaps.com/basemaps/downloads" rel="noopener" target="_blank">docs.protomaps.com/basemaps/downloads</a> · <a href="https://github.com/protomaps/basemaps" rel="noopener" target="_blank">Licences des outils et du style Protomaps</a></p>
+    </section>
+    <section class="space-y-3">
+      <h2>Ce que l’ODbL demande, en clair</h2>
+      <ul class="text-sm sm:text-base list-disc pl-5 space-y-2">
+        <li>Créditer OpenStreetMap partout où une carte ou une donnée issue d’OpenStreetMap est montrée, et dire que les données sont sous ODbL. C’est ce que font la carte et les fiches de lieux.</li>
+        <li>Les tuiles sont une « œuvre produite » : on peut les montrer en les créditant. Le partage à l’identique ne vise pas les tuiles.</li>
+        <li>Le partage à l’identique vise une base dérivée : si nous modifions ou prolongeons la base d’OpenStreetMap et que nous la rendons publique, cette base-là doit rester sous ODbL, et nous devons en offrir une copie lisible par machine, ou le moyen de la refaire.</li>
+        <li>Nos propres contenus (cœurs, questions, présences, messages, photos) ne sont pas touchés : ils vivent dans des tables séparées, qui renvoient seulement à un lieu par sa référence. Une « base collective » n’a pas à passer sous ODbL.</li>
+      </ul>
+      <p class="text-sm sm:text-base">Notre table de densité des lieux (des comptes par case de 2 à 50 km, calculés à partir de l’index OpenStreetMap) est une base dérivée. Nous la gardons fermée, mais si elle devait être rendue publique ou si une œuvre produite en est tirée, nous offririons la table ou sa méthode : écris-nous.</p>
+      <p class="text-sm sm:text-base">Les extraits sont refaits régulièrement. Extrait OpenStreetMap actuel : 1er décembre 2026, zone Australie, Nouvelle-Zélande, Indonésie.</p>
+      <p class="text-sm sm:text-base">Un crédit manque ou est faux ? Tu veux la méthode d’une table dérivée ? Écris à <a href="mailto:contact@maptrotter.xyz">contact@maptrotter.xyz</a>.</p>
+    </section>
+  </main>
+
+  <footer class="max-w-6xl mx-auto w-full p-6 text-center text-xs sm:text-sm text-gray-500 border-t border-white/10 mt-auto flex flex-col sm:flex-row justify-between items-center gap-4">
+    <div>&copy; <span id="year">2026</span> <strong class="text-gray-400 font-bold">MAPTROTTER</strong></div>
+    <div class="flex flex-wrap justify-center gap-4">
+      <a href="/" class="hover:text-[#E2725B] transition">Accueil</a>
+      <a href="/blog.html" class="hover:text-[#E2725B] transition">Blog & Guides</a>
+      <a href="/legals.html" class="hover:text-[#E2725B] transition">Mentions Légales</a>
+      <a href="/donnees-ouvertes.html" class="hover:text-[#E2725B] transition">Données ouvertes</a>
+    </div>
+  </footer>
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>
