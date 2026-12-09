@@ -30,7 +30,11 @@
     { "type": "Text", "globs": ["**/apple-app-site-association"], "fallthrough": true }
   ],
   "vars": {
-    "PREVIEW_RPC": "0",
+    "PREVIEW_RPC": "1",
+    // Les ouvertures de /share/<code> partent vers note_share_hit (clé du Worker posée) ; "0" = aucune ouverture comptée.
+    "SHARE_HITS": "1",
+    // "1" quand les images /og/*.png (1200x630) sont publiées ; sinon /splash.png, déjà en ligne.
+    "OG_IMAGES": "0",
     "SUPABASE_URL": "https://gcntepypmcstclisymsm.supabase.co",
     "PLAY_STORE_LIVE": "0",
     "PLAY_STORE_URL": "https://play.google.com/store/apps/details?id=com.xwalk.maptrotter",
