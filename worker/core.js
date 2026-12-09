@@ -28,13 +28,11 @@ const MAP_KINDS = new Set(['marker', 'totem', 'live_check']);
 const MARKER_TYPES = new Set(['place', 'glow', 'totem', 'ride', 'live_check']);
 const STATUSES = new Set(['upcoming', 'live', 'ended']);
 // Contrat v2 (RPC_PUBLIC_LINK_PREVIEW.md, CH04 item 55) : gabarits de `share_links.template`, mesures et fenêtres de la
-// fenêtre honnête (`honest_count_at`). Plus d'URL d'avatar : la clé de l'avatar cuit (CH14 item 32), jamais une photo.
+// fenêtre honnête (`honest_count_at`). Plus d'URL d'avatar ni de graine d'avatar (la base ne rend plus `avatar_key`, relecture 30) : la clé opaque de l'image cuite viendra avec la fabrique (CH14 item 32).
 const TEMPLATES = new Set(['place', 'glow', 'listing', 'memory', 'profile', 'question', 'deal', 'tier', 'piste', 'duo',
   'city', 'world', 'postcard']);
 const FACT_METRICS = new Set(['going', 'checkin']);
 const FACT_WINDOWS = new Set(['hour', 'tonight', 'today', 'week', 'month', 'days']);
-const AVATAR_KEY_RE = /^[A-Za-z0-9_-]{4,32}$/;
-const UUID_LIKE_RE = /^[0-9a-f]{8}-?[0-9a-f]{4}-?[0-9a-f]{4}-?[0-9a-f]{4}-?[0-9a-f]{12}$/i;
 const IMAGE_VERSION_RE = /^[0-9a-f]{16}$/;
 
 const decodeSeg = (value) => {
@@ -166,16 +164,15 @@ const tz = (v) => {
     return null;
   }
 };
-const avatarKey = (v) => (typeof v === 'string' && AVATAR_KEY_RE.test(v) && !UUID_LIKE_RE.test(v) ? v : null);
 const template = (v) => (TEMPLATES.has(v) ? v : null);
 const status = (v) => (STATUSES.has(v) ? v : null);
 
-/** Celui qui partage : nommé (pseudo, clé d'avatar) ou « Quelqu'un » (`named: false`, Discret) ; null hors code. */
+/** Celui qui partage : nommé (pseudo seul) ou « Quelqu'un » (`named: false`, Discret) ; null hors code. */
 const inviter = (v) => {
   if (!v || typeof v !== 'object') return null;
   if (v.named === true) {
     const username = handleFrom(v.username, { requireAt: false });
-    return username ? { named: true, username, avatar_key: avatarKey(v.avatar_key) } : { named: false };
+    return username ? { named: true, username } : { named: false };
   }
   return v.named === false ? { named: false } : null;
 };
@@ -223,7 +220,6 @@ export function sanitizePreview(raw) {
       kind: 'profile',
       template: 'profile',
       handle,
-      avatar_key: avatarKey(raw.avatar_key),
       // Relecture du 9 déc. (moyen) : count_glows et count_cities n'ont ni fenêtre ni portée, et « un chiffre sans sa
       // fenêtre » est interdit partout : le Worker ne les écrit plus (G283), même si le serveur les envoie encore.
     };
@@ -385,7 +381,7 @@ export function describe(target, preview, lang) {
       showsContent: true,
       title: t.profileTitle(preview.handle),
       desc: t.profileDesc,
-      // v2 : plus aucune photo ; l'avatar cuit (clé `avatar_key`) attend la fabrique d'images (CH12 item 23, CH14 item 32).
+      // v2 : plus aucune photo ; l'avatar cuit attend la fabrique d'images (CH12 item 23, CH14 item 32).
       avatar: null,
     };
   }
