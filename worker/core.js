@@ -591,7 +591,9 @@ const RATE_WINDOW_MS = 60_000;
 const RATE_MAX_KEYS = 5000;
 const rateState = { windowStart: 0, counts: new Map() };
 // Sel d'instance si aucun secret n'est posé : la clé ne se recalcule pas hors de l'instance, et ne survit pas à elle.
-const instanceSalt = crypto.getRandomValues(new Uint8Array(16)).join('');
+// Tiré à la première demande, pas à l'import : Workers refuse tout aléa en portée globale (erreur 10021 au déploiement).
+let instanceSaltValue = null;
+const instanceSalt = () => (instanceSaltValue ??= crypto.getRandomValues(new Uint8Array(16)).join(''));
 
 export function resetRateLimit() {
   rateState.windowStart = 0;
@@ -601,7 +603,7 @@ export function resetRateLimit() {
 export async function overLimit(request, env, { limiter, now = new Date() } = {}) {
   const address = normalizeAddress(request.headers.get('cf-connecting-ip'));
   if (!address) return false; // Sans adresse, rien à compter (en dev, sous Node).
-  const key = await deviceId(env.GUEST_VIEW_DEVICE_SECRET || instanceSalt, address, now);
+  const key = await deviceId(env.GUEST_VIEW_DEVICE_SECRET || instanceSalt(), address, now);
   if (!key) return false;
   const t = now.getTime();
   const windowStart = t - (t % RATE_WINDOW_MS);
