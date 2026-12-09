@@ -295,6 +295,8 @@ const T = {
     terms: 'Conditions',
     privacyHref: '/fr/privacy',
     termsHref: '/fr/terms',
+    legal: 'Mentions légales',
+    legalHref: '/legals',
   },
   en: {
     locale: 'en_AU',
@@ -334,6 +336,8 @@ const T = {
     terms: 'Terms',
     privacyHref: '/privacy',
     termsHref: '/terms',
+    legal: 'Legal',
+    legalHref: '/legals',
   },
 };
 
@@ -434,8 +438,13 @@ export function appLinks(appPath, qs, platform, playUrl) {
   return `${APP_SCHEME}://${path}`;
 }
 
-export function renderPage({ origin, pathname, lang, platform, info, openHref, stores, ogImages = false }) {
+export function renderPage({ origin, pathname, lang, platform, info, openHref, stores, ogImages = false, legalPages = false }) {
   const t = T[lang];
+  // Tant que les pages `/privacy` et `/terms` ne sont pas publiées (LEGAL_PAGES !== "1"), un seul lien vers la page
+  // légale que la landing porte déjà (`/legals`). Un lien de pied de page ne mène jamais à une page absente.
+  const legalLinks = legalPages
+    ? `<a href="${t.privacyHref}">${esc(t.privacy)}</a> · <a href="${t.termsHref}">${esc(t.terms)}</a>`
+    : `<a href="${t.legalHref}">${esc(t.legal)}</a>`;
   // W5 : « Signaler » sur toute page qui montre du contenu d'utilisateur (titre, question, pseudo).
   const reportLink = info.showsContent ? ` · <a href="${t.reportHref}" rel="nofollow">${esc(t.report)}</a>` : '';
   const canonical = `${origin}${pathname}`; // Jamais la query : elle peut porter un jeton.
@@ -517,7 +526,7 @@ ${showOpen ? `<a class="open" href="${esc(openHref)}">${esc(t.open)}</a>\n<p cla
 <div class="stores">${storeRow}</div>
 <p class="tagline">${esc(t.tagline)}</p>
 </div>
-<footer>${esc(t.footer)}${reportLink} · <a href="${t.privacyHref}">${esc(t.privacy)}</a> · <a href="${t.termsHref}">${esc(t.terms)}</a></footer>
+<footer>${esc(t.footer)}${reportLink} · ${legalLinks}</footer>
 </main>
 </body>
 </html>`;
@@ -655,7 +664,7 @@ export async function handleShare(request, env, { cache, waitUntil, fetchImpl, n
   let qs = passthroughQuery(params);
   if (countedHere) qs = `${qs}${qs ? '&' : '?'}via=page`;
   const openHref = appLinks(target.appPath, qs, platform, stores.play);
-  const html = renderPage({ origin: url.origin, pathname: url.pathname, lang, platform, info, openHref, stores, ogImages: env.OG_IMAGES === '1' });
+  const html = renderPage({ origin: url.origin, pathname: url.pathname, lang, platform, info, openHref, stores, ogImages: env.OG_IMAGES === '1', legalPages: env.LEGAL_PAGES === '1' });
   const headers = new Headers(PAGE_HEADERS);
   headers.set('content-language', lang);
   headers.set('vary', 'accept-language, user-agent');
