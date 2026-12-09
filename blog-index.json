@@ -1,10 +1,34 @@
 {
   "version": 1,
-  "updated": "2026-12-04",
+  "updated": "2026-12-08",
   "urlScheme": "B2-A",
   "urlPattern": "/blog/{slug}.html",
   "localeRule": "suffix optional: -fr / -en / -es (omit for default FR)",
   "posts": [
+    {
+      "slug": "interactive-map-activities-sunshine-coast-en",
+      "title": "Interactive Map Activities in Sunshine Coast: Find Hidden Spots and Local Vibes",
+      "description": "Explore the best interactive map activities in Sunshine Coast. Discover secret coastal paths, local coffee hangouts, and community spots with MapTrotter.",
+      "excerpt": "Looking for the best interactive map activities in Sunshine Coast? Whether you are wandering through Noosa National Park, hunting for local coffee spots in Male",
+      "date": "2026-12-08",
+      "dateModified": "2026-12-08",
+      "locale": "en",
+      "city": "Sunshine Coast",
+      "cluster": "voyageur-carte-interactive-en",
+      "category": "Guides",
+      "tags": [
+        "Sunshine Coast",
+        "Interactive Map",
+        "Travel Tips",
+        "Local Community"
+      ],
+      "readingMinutes": 6,
+      "path": "/blog/interactive-map-activities-sunshine-coast-en.html",
+      "source": "/blog/posts/2026-12-08-interactive-map-activities-sunshine-coast-en.md",
+      "status": "published",
+      "image": "/splash.png",
+      "keywordId": "en-sunshine-coast-carte-interactive-map-activities-01"
+    },
     {
       "slug": "cosa-fare-stasera-a-townsville-da-soli-it",
       "title": "Cosa fare stasera a Townsville da soli: dove andare e come incontrare gente",

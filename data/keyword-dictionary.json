@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-04",
+  "updated": "2026-12-08",
   "meta": {
     "product": "MapTrotter",
     "axes": {
@@ -100456,8 +100456,8 @@
       "spotType": null,
       "clusterId": "voyageur-carte-interactive-en",
       "priority": 5,
-      "usedCount": 0,
-      "lastUsed": null,
+      "usedCount": 1,
+      "lastUsed": "2026-12-08",
       "status": "active"
     },
     {
