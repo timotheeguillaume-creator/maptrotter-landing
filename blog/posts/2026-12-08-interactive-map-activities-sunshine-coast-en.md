@@ -91,11 +91,7 @@ Ready to explore hidden headlands, local coffee spots, and coastal hangouts? [Op
       },
       "publisher": {
         "@type": "Organization",
-        "name": "MapTrotter",
-        "parentOrganization": {
-          "@type": "Organization",
-          "name": "Xwalk"
-        }
+        "name": "MapTrotter"
       },
       "image": "https://maptrotter.xyz/splash.png"
     },
