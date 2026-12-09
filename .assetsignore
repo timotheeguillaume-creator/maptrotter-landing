@@ -1,21 +1,22 @@
-# Keep SEO tooling / builder inputs out of the public Worker asset bundle.
-.git
-.github
-.wrangler
-node_modules
-data
-scripts
-prompts
-blog/posts
+# Rien de ce qui suit n'est servi au public (fusion landing + gabarit, 9 déc. 2026).
+*.md
 *.py
 .DS_Store
+.git
+.github
+.well-known/assetlinks.json
+.wrangler
+HANDOFF*.md
 README.md
+blog-generate-summary.json
+blog/posts
+data
+node_modules
+package-lock.json
+package.json
+prompts
+requirements-blog.txt
+scripts
+worker
 wrangler.jsonc
 wrangler.toml
-package.json
-package-lock.json
-blog-generate-summary.json
-requirements-blog.txt
-
-# Internal notes never ship
-HANDOFF*.md

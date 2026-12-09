@@ -1,0 +1,16 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["3C87B88L24.com.xwalk.maptrotter"],
+        "components": [
+          { "/": "/share", "comment": "Partage generique" },
+          { "/": "/share/*", "comment": "Partage generique, sous-chemins" },
+          { "/": "/map/*", "comment": "Repere, glow, totem, live check : /map/{marker|totem|live_check}/{uuid}" },
+          { "/": "/profile/*", "comment": "Profil par UUID ou par @handle" },
+          { "/": "/@*", "comment": "Alias court : /@handle (profil ou porte d'un lieu)" }
+        ]
+      }
+    ]
+  }
+}
