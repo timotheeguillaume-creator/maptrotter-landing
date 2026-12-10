@@ -216,6 +216,9 @@ h1{font:900 var(--h)/.95 var(--titre);white-space:nowrap;text-transform:uppercas
 .hold .go,.hold[aria-pressed=true] .wait{display:none}
 .hold[aria-pressed=true] .go{display:block}
 
+/* l'anglais est plus large que le français : sur un petit téléphone, le titre rétrécit au lieu de déborder */
+@media (max-width:639px){html[lang=en] .hero{--h:clamp(42px,13.8vw,72px)}}
+
 /* ---------- Grand écran : deux colonnes ---------- */
 @media (min-width:900px){
   .top{padding:26px 48px 0}
