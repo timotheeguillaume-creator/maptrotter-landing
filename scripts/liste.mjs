@@ -85,7 +85,8 @@ function inspect() {
   const home = read('index.html').includes('data-open');
   const legals = existsSync(join(ROOT, 'legals.html')) ? read('legals.html') : '';
   const legalsOk = !/Xwalk/.test(legals) && !/googleapis|tailwindcss/.test(legals);
-  return { site, kv, ignored, announced, home, legalsOk };
+  const legalsListe = /id="liste-attente"|id="waiting-list"/.test(legals);
+  return { site, kv, ignored, announced, home, legalsOk, legalsListe };
 }
 
 function report(st) {
@@ -97,6 +98,7 @@ function report(st) {
   if (st.ignored !== want.ignored) gaps.push(`.assetsignore : les pages Bientôt sont ${st.ignored ? 'retenues' : 'servies'}`);
   if (st.announced !== want.announced) gaps.push(`sitemap.xml : les pages Bientôt sont ${st.announced ? 'annoncées' : 'absentes'}`);
   if (st.home !== want.home) gaps.push(`index.html : bouton ${st.home ? 'de la liste' : 'des guides'}`);
+  if (st.legalsListe !== live) gaps.push(`legals.html : la page ${st.legalsListe ? 'parle' : 'ne parle pas'} de la liste`);
   if (!st.legalsOk) gaps.push('legals.html : « Xwalk » ou un appel extérieur y reste');
   console.log(`Liste d'attente : ${live ? 'ALLUMÉE' : 'éteinte'}`);
   console.log(`Éditeur : ${editeurComplet(st.site.editeur) ? 'renseigné' : 'vide (les pages disent « une personne physique »)'}`);

@@ -52,6 +52,9 @@ const bloc = (name, body) => {
 bloc('fonts', fonts);
 bloc('css', `<style>
 ${CSS}</style>`);
-html = poserEditeur(html, readSite(ROOT).editeur);
+// Les parties 18 (la liste d'attente) ne sont dans la page que liste allumée : home/legals-liste.html. Éteinte : aucune trace.
+const site = readSite(ROOT);
+bloc('q18', site.liste ? readFileSync(join(ROOT, 'home', 'legals-liste.html'), 'utf8').trimEnd().replace(/^/gm, '    ').trimStart() : '');
+html = poserEditeur(html, site.editeur);
 writeFileSync(path, html);
 console.log('legals.html', html.length, 'octets');
