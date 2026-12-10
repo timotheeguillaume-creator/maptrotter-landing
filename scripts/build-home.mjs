@@ -4,6 +4,7 @@
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
+import { homePieces } from './lib/liste.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = 'https://maptrotter.xyz';
@@ -11,7 +12,8 @@ const SITE = 'https://maptrotter.xyz';
 // ---- LE réglage : le bouton de l'accueil -------------------------------------------------------------------------
 // false : « Lire nos guides » (mène au blog, qui existe). true : « Préviens-moi au lancement » (mène à la page Bientôt
 // et à la liste d'attente, quand /soon et /fr/bientot sont en ligne : CH12 item 11). Un seul endroit, un seul mot.
-const WAITLIST_LIVE = false;
+// `node scripts/build-home.mjs --liste` construit la page avec le bouton allumé (essais, captures, mesures) : à ne pas commiter.
+const WAITLIST_LIVE = false || process.argv.includes('--liste');
 
 const LANGS = {
   fr: {
@@ -110,8 +112,9 @@ for (const [code, L] of Object.entries(LANGS)) {
     'T.home': L.home, 'T.navLabel': L.navLabel, 'T.guides': L.guides, 'T.otherLabel': L.otherLabel, 'T.h1': L.h1, 'T.sub': L.sub,
     'T.caption': L.caption, 'T.l1': L.l1, 'T.l2': L.l2, 'T.l3': L.l3, 'T.l4': L.l4, 'T.pause': L.pause,
     'T.footLabel': L.footLabel, 'T.legal': L.legal, 'T.open': L.open,
+    ...homePieces(code, WAITLIST_LIVE),
   };
-  const html = template.replace(/\{\{([^}]+)\}\}/g, (_, k) => {
+  const html = template.replace(/\/\*\[\/?[a-z]+\]\*\/\n/g, '').replace(/^[ \t]*\{\{(LISTE_\w+)\}\}\n/gm, (m, k) => (vars[k] ? m : '')).replace(/\{\{([^}]+)\}\}/g, (_, k) => {
     if (!(k in vars)) throw new Error('variable inconnue : ' + k);
     return vars[k];
   });

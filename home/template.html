@@ -17,6 +17,7 @@
 });
 </script>
 <style>
+/*[base]*/
 :root{
   --nuit:#1a222d; --eau:#121a24; --encre:#0b1220;
   --corail:#cc5b44; --rose:#ff2d95; --cyan:#00e5ff; --parchemin:#e1bb74;
@@ -32,8 +33,10 @@ a{color:inherit}
 i{font-style:normal}
 :focus-visible{outline:2px solid #fff;outline-offset:3px;border-radius:10px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/*[/base]*/
 
 /* ---------- La page : un écran ---------- */
+/*[top]*/
 .top{display:flex;align-items:center;justify-content:space-between;width:100%;max-width:1440px;margin:0 auto;padding:10px 16px 0}
 .brand{line-height:0}
 .brand img{width:196px;height:auto}
@@ -41,11 +44,13 @@ i{font-style:normal}
 .nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:10px;text-decoration:none;color:var(--doux);font:600 14px/1 var(--sys)}
 .nav .lang{border:1px solid rgba(255,255,255,.14);color:var(--texte)}
 .nav .guides{display:none}
+/*[/top]*/
 .hero{--h:clamp(50px,13.8vw,72px);flex:1;display:grid;align-content:start;width:100%;max-width:1440px;margin:0 auto}
 .copy{position:relative;z-index:1;padding:18px 22px 0;text-align:center}
 h1{font:900 var(--h)/.95 var(--titre);white-space:nowrap;text-transform:uppercase;letter-spacing:.005em;text-shadow:0 6px 0 rgba(0,0,0,.28)}
 .sub{max-width:20.4em;margin:14px auto 0;font:500 17px/1.45 var(--titre);color:var(--parchemin);text-wrap:balance}
 .actions{margin-top:22px}
+/*[foot]*/
 .foot{width:100%;max-width:1440px;min-height:103px;margin:0 auto;padding:0 22px 10px;text-align:center}   /* hauteur réservée : le pied ne bouge pas quand ses liens arrivent */
 .sig{font:500 15px/1.4 var(--titre);color:var(--parchemin)}
 .sig b{font-weight:500;text-decoration:underline var(--cyan) 2px;text-underline-offset:5px}
@@ -53,8 +58,10 @@ h1{font:900 var(--h)/.95 var(--titre);white-space:nowrap;text-transform:uppercas
 .links{display:flex;flex-wrap:wrap;justify-content:center;gap:0 4px;margin-top:4px;font:400 13px/1 var(--sys);color:var(--discret)}
 .links>*{display:inline-flex;align-items:center;min-height:44px;padding:0 8px;color:inherit;text-decoration:none}
 .links span{min-height:24px}
+/*[/foot]*/
 
 /* ---------- Le bouton : le seul élément très lumineux ---------- */
+/*[cta]*/
 .cta{position:relative;display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:15px;color:var(--encre);font:700 16px/1 var(--sys);text-decoration:none;-webkit-tap-highlight-color:transparent}
 .cta:focus-visible{outline-offset:8px;border-radius:15px}
 .cta>*{transition:transform 90ms ease-out}
@@ -70,6 +77,7 @@ h1{font:900 var(--h)/.95 var(--titre);white-space:nowrap;text-transform:uppercas
 .cta:hover .cta-join,.cta:focus-visible .cta-join,.cta:active .cta-join{opacity:1}
 .cta-label{position:relative;display:inline-flex;align-items:center;justify-content:center;align-self:stretch;margin:0 -26px;padding:0 26px;border-radius:15px;background:var(--corail)}
 @keyframes turn{to{transform:rotate(1turn)}}
+/*[/cta]*/
 
 /* ---------- La ville : 100 unités --u de large, une rue tous les --b, un repère se mesure en --k ---------- */
 @property --u{syntax:"<length>";inherits:true;initial-value:0px}
@@ -265,8 +273,10 @@ h1{font:900 var(--h)/.95 var(--titre);white-space:nowrap;text-transform:uppercas
   .line-world{display:block!important}
   .filets{opacity:1}
 }
+{{LISTE_CSS}}
 </style>
 <script src="/assets/js/landing-ville.js" defer></script>
+{{LISTE_SCRIPT}}
 </head>
 <body>
 <header class="top">
@@ -278,7 +288,7 @@ h1{font:900 var(--h)/.95 var(--titre);white-space:nowrap;text-transform:uppercas
     <h1>{{T.h1}}</h1>
     <p class="sub">{{T.sub}}</p>
     <p class="actions">
-      <a class="cta" href="{{CTA_HREF}}"><span class="cta-halo"></span><span class="cta-ring"><span class="cta-wide"><span class="cta-turn"></span></span><span class="cta-join"></span></span><span class="cta-label">{{CTA_LABEL}}</span></a>
+      <a class="cta" href="{{CTA_HREF}}"{{CTA_ATTR}}><span class="cta-halo"></span><span class="cta-ring"><span class="cta-wide"><span class="cta-turn"></span></span><span class="cta-join"></span></span><span class="cta-label">{{CTA_LABEL}}</span></a>
     </p>
   </div>
   <figure class="scene" data-act="wave">
@@ -321,6 +331,7 @@ h1{font:900 var(--h)/.95 var(--titre);white-space:nowrap;text-transform:uppercas
         <i class="at l m" style="--x:-3.76;--y:-.42;--d:.4s;--w:-.66s"></i><i class="at l m s2" style="--x:-4.31;--y:.35;--d:.42s;--w:-.67s"></i><i class="at l m" style="--x:-4.18;--y:2.01;--d:.42s;--w:-.78s"></i><i class="at l m s2" style="--x:-4.39;--y:2.87;--d:.5s;--w:-.76s"></i>
         <i class="at l m s2" style="--x:-1;--y:-2;--d:.52s;--w:-.61s"></i><i class="at l m s2" style="--x:2;--y:-2;--d:.78s;--w:-.51s"></i><i class="at l m s2" style="--x:2;--y:1;--d:.64s;--w:-.83s"></i>
         <i class="at me dot" style="--x:-2;--y:1"></i>
+        {{LISTE_LIGHT}}
         <div class="filets">
           <div class="at east" style="--x:-2;--y:1"><i class="f cy" style="--n:3;--d:.95s"></i></div>
           <div class="at north" style="--x:1;--y:1"><i class="f cy" style="--n:2;--d:1.37s"></i></div>
@@ -385,5 +396,6 @@ h1{font:900 var(--h)/.95 var(--titre);white-space:nowrap;text-transform:uppercas
   <p class="sig">Maptrotter <b>live</b>, Maptrotter <b>love</b>.</p>
   <nav class="links" aria-label="{{T.footLabel}}"><a href="/blog">{{T.guides}}</a><a href="/legals">{{T.legal}}</a><a href="{{OPEN}}">{{T.open}}</a><span>© 2026 Maptrotter</span></nav>
 </footer>
+{{LISTE_DIALOG}}
 </body>
 </html>

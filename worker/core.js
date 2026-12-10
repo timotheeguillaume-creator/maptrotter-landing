@@ -605,11 +605,13 @@ export function resetRateLimit() {
   rateState.counts.clear();
 }
 
-export async function overLimit(request, env, { limiter, now = new Date() } = {}) {
+export async function overLimit(request, env, { limiter, now = new Date(), scope = '', max = RATE_LIMIT_PER_MINUTE } = {}) {
   const address = normalizeAddress(request.headers.get('cf-connecting-ip'));
   if (!address) return false; // Sans adresse, rien à compter (en dev, sous Node).
-  const key = await deviceId(env.GUEST_VIEW_DEVICE_SECRET || instanceSalt(), address, now);
-  if (!key) return false;
+  const hashed = await deviceId(env.GUEST_VIEW_DEVICE_SECRET || instanceSalt(), address, now);
+  if (!hashed) return false;
+  // `scope` : une route à part (la liste d'attente) compte à part, avec son propre plafond `max`.
+  const key = scope ? scope + ':' + hashed : hashed;
   const t = now.getTime();
   const windowStart = t - (t % RATE_WINDOW_MS);
   if (rateState.windowStart !== windowStart || rateState.counts.size > RATE_MAX_KEYS) {
@@ -618,8 +620,9 @@ export async function overLimit(request, env, { limiter, now = new Date() } = {}
   }
   const count = (rateState.counts.get(key) || 0) + 1;
   rateState.counts.set(key, count);
-  if (count > RATE_LIMIT_PER_MINUTE) return true;
-  const binding = limiter || env.RATE_LIMITER;
+  if (count > max) return true;
+  // `limiter` : la liaison de la route ; null = aucune liaison (jamais celle des liens partagés).
+  const binding = limiter === undefined ? env.RATE_LIMITER : limiter;
   if (binding && typeof binding.limit === 'function') {
     try {
       const { success } = await binding.limit({ key });

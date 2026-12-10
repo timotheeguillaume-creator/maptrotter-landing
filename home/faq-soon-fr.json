@@ -1,0 +1,47 @@
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "fr",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Qu'est-ce que Maptrotter ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Une application de carte sociale pour voyageurs. Ton avatar y est visible quand tu le décides, et autour de toi s'allument les gens, les jobs, les trajets et les plans de ce soir."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Maptrotter est-elle disponible ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Pas encore. L'app n'est ni sur Google Play ni sur l'App Store. Laisse ton adresse sur cette page : on t'écrit une seule fois, le jour où ça s'allume."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Où l'app sera-t-elle lancée en premier ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "En Australie-Occidentale, avec Perth en premier, pour les backpackers et les titulaires d'un visa vacances-travail."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Qui peut s'inscrire ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Les personnes de 18 ans et plus."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Que fait Maptrotter de mon adresse e-mail ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Elle sert à t'écrire une seule fois, à la sortie de l'app. Elle est effacée 30 jours après ce message, et au plus tard 18 mois après ton inscription. Pour la faire retirer avant : contact@maptrotter.xyz."
+      }
+    }
+  ]
+}

@@ -105,6 +105,8 @@ XHTML = "http://www.w3.org/1999/xhtml"
 STATIC_PAGES: list[tuple[str, dict[str, str]]] = [
     ("/", {"fr": "/", "en": "/en/", "x-default": "/en/"}),
     ("/en/", {"fr": "/", "en": "/en/", "x-default": "/en/"}),
+    ("/soon", {"fr": "/fr/bientot", "en": "/soon", "x-default": "/soon"}),
+    ("/fr/bientot", {"fr": "/fr/bientot", "en": "/soon", "x-default": "/soon"}),
     ("/donnees-ouvertes", {}),
     ("/open-data", {}),
 ]
@@ -157,9 +159,7 @@ def write_sitemap(root: Path, index: dict[str, Any]) -> None:
     pretty = minidom.parseString(rough).toprettyxml(indent="  ", encoding="UTF-8")
     text = pretty.decode("utf-8")
     lines = [ln for ln in text.splitlines() if ln.strip()]
-    (root / "sitemap.xml").write_text("
-".join(lines) + "
-", encoding="utf-8")
+    (root / "sitemap.xml").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
 def write_rss(root: Path, index: dict[str, Any]) -> None:

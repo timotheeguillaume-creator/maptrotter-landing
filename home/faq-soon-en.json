@@ -1,0 +1,47 @@
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "en",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is Maptrotter?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A social map app for travellers. Your avatar is visible only when you decide, and around you light up the people, jobs, rides and plans for tonight."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is Maptrotter available yet?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not yet. The app is not on Google Play or the App Store. Leave your address on this page: we write to you once, the day it lights up."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where will the app launch first?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In Western Australia, starting with Perth, for backpackers and working holiday visa holders."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Who can sign up?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "People aged 18 and over."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does Maptrotter do with my email address?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It is used to write to you once, when the app launches. It is erased 30 days after that message, and 18 months after you sign up at the latest. To have it removed sooner: contact@maptrotter.xyz."
+      }
+    }
+  ]
+}

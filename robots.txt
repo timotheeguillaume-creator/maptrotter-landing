@@ -4,5 +4,7 @@ Allow: /
 # Interdire l'indexation de futurs dossiers privés ou d'administration
 Disallow: /admin/
 Disallow: /private/
+# Le point d'entrée de la liste d'attente (POST seulement) : rien à indexer.
+Disallow: /api/
 
 Sitemap: https://maptrotter.xyz/sitemap.xml

@@ -2,7 +2,7 @@
 //
 // Il ne tourne que sur les chemins listés dans `assets.run_worker_first` :
 //   /.well-known/*, /apple-app-site-association, /share, /share/*, /map, /map/*,
-//   /profile, /profile/*, /@*
+//   /profile, /profile/*, /@*, /api/waitlist
 // Tout le reste (accueil, blog, pages légales) est servi tel quel par les assets.
 //
 // Variables (wrangler.jsonc › vars, ou `wrangler secret put` pour la clé) :
@@ -17,15 +17,18 @@ import assetLinks from '../.well-known/assetlinks.json';
 // Importé comme texte grâce à la règle `rules` de wrangler.jsonc (fichier sans extension).
 import aasaText from '../.well-known/apple-app-site-association';
 import { handleShare, wellKnownResponse } from './core.js';
+import { handleWaitlist } from './waitlist.js';
 
 const assetLinksText = JSON.stringify(assetLinks, null, 2);
 
 export default {
   async fetch(request, env, ctx) {
+    const { pathname } = new URL(request.url);
+    // La liste d'attente (CH12 item 11) : la seule route qui reçoit un POST.
+    if (pathname === '/api/waitlist') return handleWaitlist(request, env);
     if (request.method !== 'GET' && request.method !== 'HEAD') {
       return new Response('Method Not Allowed', { status: 405, headers: { allow: 'GET, HEAD' } });
     }
-    const { pathname } = new URL(request.url);
 
     if (pathname === '/.well-known/assetlinks.json') {
       return wellKnownResponse(assetLinksText, request.method);

@@ -9,7 +9,14 @@
   "workers_dev": false,
   "preview_urls": false,
   // Plafond de débit par visiteur (clé = adresse hachée, posée par le Worker) ; le Worker compte aussi lui-même.
-  "ratelimits": [{ "name": "RATE_LIMITER", "namespace_id": "1001", "simple": { "limit": 60, "period": 60 } }],
+  "ratelimits": [
+    { "name": "RATE_LIMITER", "namespace_id": "1001", "simple": { "limit": 60, "period": 60 } },
+    // Liste d'attente : 5 par minute et par visiteur, même clé hachée que ci-dessus (worker/waitlist.js).
+    { "name": "WAITLIST_LIMITER", "namespace_id": "1002", "simple": { "limit": 5, "period": 60 } }
+  ],
+  // Liste d'attente (CH12 item 11) : sans `id`, wrangler crée le KV « WAITLIST » au premier `deploy` ou `versions upload` ;
+  // en `wrangler dev`, un KV local. Chaque inscription expire seule après 18 mois (worker/waitlist.js).
+  "kv_namespaces": [{ "binding": "WAITLIST" }],
   "assets": {
     "directory": "./",
     "binding": "ASSETS",
@@ -23,7 +30,8 @@
       "/map/*",
       "/profile",
       "/profile/*",
-      "/@*"
+      "/@*",
+      "/api/waitlist"
     ]
   },
   "rules": [
