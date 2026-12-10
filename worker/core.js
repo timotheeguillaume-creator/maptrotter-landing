@@ -487,25 +487,22 @@ export function renderPage({ origin, pathname, lang, platform, info, openHref, s
 <meta name="twitter:image" content="${esc(ogImage)}">
 <link rel="icon" href="/favicon.png">
 <style>
-:root{--fond:#1A222D;--abysse:#0F172A;--surface:#232C3B;--trait:rgba(255,255,255,.08);--corail:#E2725B;--or:#E5B869;--amour:#FF2D95;--signal:#00E5FF;--texte:#F4F7FB;--doux:#A7B1C2;color-scheme:dark}
+:root{--fond:#1A222D;--abysse:#0F172A;--surface:#232C3B;--trait:rgba(255,255,255,.08);--corail:#CC5B44;--encre:#0B1220;--parchemin:#E1BB74;--amour:#FF2D95;--signal:#00E5FF;--texte:#F4F7FB;--doux:#A7B1C2;color-scheme:dark}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--abysse);color:var(--texte);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 main{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:max(24px,env(safe-area-inset-top)) 20px max(24px,env(safe-area-inset-bottom))}
 .card{width:100%;max-width:440px;background:var(--fond);border:1px solid var(--trait);border-radius:24px;padding:28px 24px;text-align:center}
-.mark{font-weight:900;letter-spacing:.08em;font-size:15px;color:var(--corail);margin:0 0 6px}
-.filets{display:flex;gap:6px;justify-content:center;margin:0 auto 22px}
-.filets i{display:block;width:56px;height:3px;border-radius:2px}
-.filets i:first-child{background:var(--amour)}.filets i:last-child{background:var(--signal)}
+.mark{display:block;width:200px;height:auto;margin:0 auto 20px}
 .avatar{width:96px;height:96px;border-radius:50%;object-fit:cover;border:2px solid var(--trait);margin:0 auto 14px;display:block}
 h1{font-size:24px;line-height:1.25;margin:0 0 10px;overflow-wrap:anywhere}
 .desc{color:var(--doux);margin:0 0 24px}
-.open{display:block;background:var(--corail);color:var(--fond);font-weight:800;text-decoration:none;padding:15px 18px;border-radius:16px;box-shadow:0 0 18px rgba(226,114,91,.45)}
+.open{display:block;background:var(--corail);color:var(--encre);font-weight:800;text-decoration:none;padding:15px 18px;border-radius:16px;box-shadow:0 0 18px rgba(204,91,68,.45)}
 .open:focus-visible,.store:focus-visible{outline:3px solid var(--signal);outline-offset:3px}
 .hint{color:var(--doux);font-size:13px;margin:10px 0 22px}
 .stores{display:flex;flex-direction:column;gap:10px}
 .store{display:block;border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:12px 14px;color:var(--texte);text-decoration:none;font-weight:700;font-size:15px}
 .store.soon{color:var(--doux);border-style:dashed;font-weight:600}
-.tagline{color:var(--or);font-size:14px;margin:26px 0 0}
+.tagline{color:var(--parchemin);font-size:14px;margin:26px 0 0}
 footer{margin-top:22px;font-size:12px;color:var(--doux)}
 footer a{color:var(--doux)}
 </style>
@@ -513,8 +510,7 @@ footer a{color:var(--doux)}
 <body>
 <main>
 <div class="card">
-<p class="mark">MAPTROTTER</p>
-<div class="filets" aria-hidden="true"><i></i><i></i></div>
+<img class="mark" src="/assets/img/logo-live.webp" width="560" height="168" alt="Maptrotter live">
 ${avatar}
 <h1>${esc(info.title)}</h1>
 <p class="desc">${esc(info.desc)}</p>
