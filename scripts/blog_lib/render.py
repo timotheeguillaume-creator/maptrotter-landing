@@ -394,7 +394,7 @@ def render_article_html(
     date_iso = str(meta.get("date") or date.today().isoformat())[:10]
     category = str(meta.get("category") or "Guides")
     reading = str(meta.get("readingMinutes") or 5)
-    canonical = f"{SITE}/blog/{slug}.html"
+    canonical = f"{SITE}/blog/{slug}"
     og = f"{SITE}/splash.png"
     date_label = format_date_label(date_iso, locale)
     json_block = json.dumps(json_ld, ensure_ascii=False, indent=2)

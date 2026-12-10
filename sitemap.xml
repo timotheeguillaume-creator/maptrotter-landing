@@ -1,141 +1,101 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://maptrotter.xyz/</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
+    <lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://maptrotter.xyz/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://maptrotter.xyz/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://maptrotter.xyz/en/"/>
   </url>
   <url>
-    <loc>https://maptrotter.xyz/blog.html</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <loc>https://maptrotter.xyz/en/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://maptrotter.xyz/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://maptrotter.xyz/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://maptrotter.xyz/en/"/>
   </url>
   <url>
-    <loc>https://maptrotter.xyz/blog/interactive-map-activities-sunshine-coast-en.html</loc>
+    <loc>https://maptrotter.xyz/donnees-ouvertes</loc>
     <lastmod>2026-12-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://maptrotter.xyz/blog/cosa-fare-stasera-a-townsville-da-soli-it.html</loc>
+    <loc>https://maptrotter.xyz/open-data</loc>
+    <lastmod>2026-12-08</lastmod>
+  </url>
+  <url>
+    <loc>https://maptrotter.xyz/blog</loc>
+    <lastmod>2026-12-08</lastmod>
+  </url>
+  <url>
+    <loc>https://maptrotter.xyz/blog/interactive-map-activities-sunshine-coast-en</loc>
+    <lastmod>2026-12-08</lastmod>
+  </url>
+  <url>
+    <loc>https://maptrotter.xyz/blog/cosa-fare-stasera-a-townsville-da-soli-it</loc>
     <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://maptrotter.xyz/blog/locals-treffen-in-darwin.html</loc>
+    <loc>https://maptrotter.xyz/blog/locals-treffen-in-darwin</loc>
     <lastmod>2026-12-02</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://maptrotter.xyz/blog/coworking-nomades-digitaux-cairns.html</loc>
+    <loc>https://maptrotter.xyz/blog/coworking-nomades-digitaux-cairns</loc>
     <lastmod>2026-11-26</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://maptrotter.xyz/blog/miradores-escondidos-byron-bay-es.html</loc>
+    <loc>https://maptrotter.xyz/blog/miradores-escondidos-byron-bay-es</loc>
     <lastmod>2026-11-24</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://maptrotter.xyz/blog/incontrare-locali-e-viaggiatori-a-launceston-it.html</loc>
+    <loc>https://maptrotter.xyz/blog/incontrare-locali-e-viaggiatori-a-launceston-it</loc>
     <lastmod>2026-11-19</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://maptrotter.xyz/blog/what-to-do-tonight-in-geelong-en.html</loc>
+    <loc>https://maptrotter.xyz/blog/what-to-do-tonight-in-geelong-en</loc>
     <lastmod>2026-11-17</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://maptrotter.xyz/blog/interaktive-karte-aktivitaeten-in-hobart-de.html</loc>
+    <loc>https://maptrotter.xyz/blog/interaktive-karte-aktivitaeten-in-hobart-de</loc>
     <lastmod>2026-11-12</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://maptrotter.xyz/blog/vues-panoramiques-gratuits-fremantle.html</loc>
+    <loc>https://maptrotter.xyz/blog/vues-panoramiques-gratuits-fremantle</loc>
     <lastmod>2026-11-10</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://maptrotter.xyz/blog/conocer-otros-expatriados-en-brisbane-es.html</loc>
+    <loc>https://maptrotter.xyz/blog/conocer-otros-expatriados-en-brisbane-es</loc>
     <lastmod>2026-11-05</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://maptrotter.xyz/blog/parchi-nascosti-a-canberra-it.html</loc>
+    <loc>https://maptrotter.xyz/blog/parchi-nascosti-a-canberra-it</loc>
     <lastmod>2026-11-03</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://maptrotter.xyz/blog/last-minute-activities-in-adelaide-en.html</loc>
+    <loc>https://maptrotter.xyz/blog/last-minute-activities-in-adelaide-en</loc>
     <lastmod>2026-10-30</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://maptrotter.xyz/blog/langeweile-in-melbourne-was-tun-heute-abend-de.html</loc>
+    <loc>https://maptrotter.xyz/blog/langeweile-in-melbourne-was-tun-heute-abend-de</loc>
     <lastmod>2026-10-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://maptrotter.xyz/blog/partager-adresse-afterworks-perth.html</loc>
+    <loc>https://maptrotter.xyz/blog/partager-adresse-afterworks-perth</loc>
     <lastmod>2026-10-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://maptrotter.xyz/blog/rencontrer-voyageurs-ville.html</loc>
+    <loc>https://maptrotter.xyz/blog/rencontrer-voyageurs-ville</loc>
     <lastmod>2026-10-15</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://maptrotter.xyz/blog/hidden-food-halls-newcastle-en.html</loc>
+    <loc>https://maptrotter.xyz/blog/hidden-food-halls-newcastle-en</loc>
     <lastmod>2026-10-15</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://maptrotter.xyz/blog/spots-street-art-locales-sydney-es.html</loc>
+    <loc>https://maptrotter.xyz/blog/spots-street-art-locales-sydney-es</loc>
     <lastmod>2026-10-15</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://maptrotter.xyz/blog/maptrotter-gold-coast-it.html</loc>
+    <loc>https://maptrotter.xyz/blog/maptrotter-gold-coast-it</loc>
     <lastmod>2026-10-15</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://maptrotter.xyz/legals.html</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.3</priority>
-  </url>
-  <url>
-    <loc>https://maptrotter.xyz/donnees-ouvertes.html</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.4</priority>
-  </url>
-  <url>
-    <loc>https://maptrotter.xyz/open-data.html</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.4</priority>
   </url>
 </urlset>

@@ -20,3 +20,5 @@ scripts
 worker
 wrangler.jsonc
 wrangler.toml
+home
+wrangler.preview.jsonc

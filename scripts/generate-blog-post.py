@@ -276,7 +276,7 @@ def main() -> int:
         # Salvage missing / incomplete JSON-LD from FAQ + meta before gates.
         # Keeps E-E-A-T structure (BlogPosting + FAQPage) without gutting checks.
         slug_preview = str(meta["slug"])
-        canonical_preview = f"https://maptrotter.xyz/blog/{slug_preview}.html"
+        canonical_preview = f"https://maptrotter.xyz/blog/{slug_preview}"
         if json_ld_raw is None:
             log.warning(
                 "missing json-ld fence — synthesizing from meta/FAQ (attempt=%s)",
@@ -342,7 +342,7 @@ def main() -> int:
         log.info("skip-write: exiting after gates")
         return 0
 
-    canonical = f"https://maptrotter.xyz/blog/{meta['slug']}.html"
+    canonical = f"https://maptrotter.xyz/blog/{meta['slug']}"
     json_ld = render.ensure_json_ld(
         json_ld_raw, meta=meta, canonical=canonical, markdown=body
     )
@@ -410,7 +410,7 @@ def main() -> int:
     summary = {
         "slug": meta["slug"],
         "title": meta.get("title"),
-        "path": f"/blog/{meta['slug']}.html",
+        "path": f"/blog/{meta['slug']}",
         "canonical": canonical,
         "keywordId": picked.get("id"),
         "locale": meta.get("locale"),

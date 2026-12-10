@@ -9,7 +9,7 @@ Secrets / env:
   EXTRA_URLS     — comma-separated extra URLs (optional)
 
 Usage:
-  INDEXNOW_KEY=... CANONICAL_URL=https://maptrotter.xyz/blog/slug.html \\
+  INDEXNOW_KEY=... CANONICAL_URL=https://maptrotter.xyz/blog/slug \\
     python3 scripts/ping-indexnow.py
 """
 
@@ -54,7 +54,7 @@ def collect_urls(canonical: str | None) -> list[str]:
             urls.append(part)
     # Always include listing + sitemap when publishing
     defaults = [
-        f"https://{SITE_HOST}/blog.html",
+        f"https://{SITE_HOST}/blog",
         f"https://{SITE_HOST}/sitemap.xml",
         f"https://{SITE_HOST}/feed.xml",
     ]

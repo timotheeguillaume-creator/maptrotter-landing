@@ -21,7 +21,7 @@ def load_blog_index(root: Path) -> dict[str, Any]:
             "version": 1,
             "updated": date.today().isoformat(),
             "urlScheme": "B2-A",
-            "urlPattern": "/blog/{slug}.html",
+            "urlPattern": "/blog/{slug}",
             "localeRule": "suffix optional: -fr / -en / -es (omit for default FR)",
             "posts": [],
         }
@@ -66,7 +66,7 @@ def post_entry_from_meta(meta: dict[str, Any], *, excerpt: str) -> dict[str, Any
         "category": meta.get("category") or "Guides",
         "tags": meta.get("tags") or [],
         "readingMinutes": meta.get("readingMinutes") or 5,
-        "path": f"/blog/{slug}.html",
+        "path": f"/blog/{slug}",
         "source": f"/blog/posts/{date_iso}-{slug}.md",
         "status": "published",
         "image": "/splash.png",
@@ -97,36 +97,69 @@ def re_search_da(md: str) -> str | None:
     return m.group(1).strip() if m else None
 
 
+XHTML = "http://www.w3.org/1999/xhtml"
+
+# Pages hors blog du plan de site : adresse, langues voisines (hreflang). Leur `lastmod` est gardé tel qu'il est dans
+# sitemap.xml (la date d'une vraie modification de contenu, pas celle du build) ; une page neuve prend la date du jour.
+# Pas de `changefreq` ni de `priority` (Google les ignore). Jamais de page `noindex` (legals, /share, /map, /profile).
+STATIC_PAGES: list[tuple[str, dict[str, str]]] = [
+    ("/", {"fr": "/", "en": "/en/", "x-default": "/en/"}),
+    ("/en/", {"fr": "/", "en": "/en/", "x-default": "/en/"}),
+    ("/donnees-ouvertes", {}),
+    ("/open-data", {}),
+]
+
+
+def _existing_lastmods(root: Path) -> dict[str, str]:
+    path = root / "sitemap.xml"
+    if not path.exists():
+        return {}
+    try:
+        tree = ET.parse(path)
+    except ET.ParseError:
+        return {}
+    out: dict[str, str] = {}
+    for u in tree.getroot().findall(f"{{{NS}}}url"):
+        loc = u.findtext(f"{{{NS}}}loc")
+        lastmod = u.findtext(f"{{{NS}}}lastmod")
+        if loc and lastmod:
+            out[loc] = lastmod
+    return out
+
+
 def write_sitemap(root: Path, index: dict[str, Any]) -> None:
     today = date.today().isoformat()
-    urls: list[tuple[str, str, str, str]] = [
-        (f"{SITE}/", today, "weekly", "1.0"),
-        (f"{SITE}/blog.html", today, "weekly", "0.8"),
-    ]
-    for post in index.get("posts") or []:
-        if post.get("status") != "published":
-            continue
+    kept = _existing_lastmods(root)
+    posts = [p for p in (index.get("posts") or []) if p.get("status") == "published"]
+    newest = max((str(p.get("dateModified") or p.get("date") or "")[:10] for p in posts), default=today) or today
+
+    urls: list[tuple[str, str, dict[str, str]]] = []
+    for path, alternates in STATIC_PAGES:
+        loc = f"{SITE}{path}"
+        urls.append((loc, kept.get(loc, today), {k: f"{SITE}{v}" for k, v in alternates.items()}))
+    urls.append((f"{SITE}/blog", newest, {}))
+    for post in posts:
         loc = f"{SITE}{post['path']}"
         lastmod = post.get("dateModified") or post.get("date") or today
-        urls.append((loc, str(lastmod)[:10], "monthly", "0.7"))
-    urls.append((f"{SITE}/legals.html", today, "monthly", "0.3"))
+        urls.append((loc, str(lastmod)[:10], {}))
 
-    # Build with ElementTree + pretty print
     ET.register_namespace("", NS)
+    ET.register_namespace("xhtml", XHTML)
     urlset = ET.Element(f"{{{NS}}}urlset")
-    for loc, lastmod, freq, prio in urls:
+    for loc, lastmod, alternates in urls:
         u = ET.SubElement(urlset, f"{{{NS}}}url")
         ET.SubElement(u, f"{{{NS}}}loc").text = loc
         ET.SubElement(u, f"{{{NS}}}lastmod").text = lastmod
-        ET.SubElement(u, f"{{{NS}}}changefreq").text = freq
-        ET.SubElement(u, f"{{{NS}}}priority").text = prio
+        for lang, href in alternates.items():
+            ET.SubElement(u, f"{{{XHTML}}}link", {"rel": "alternate", "hreflang": lang, "href": href})
 
     rough = ET.tostring(urlset, encoding="utf-8")
     pretty = minidom.parseString(rough).toprettyxml(indent="  ", encoding="UTF-8")
-    # minidom adds XML declaration; normalize blank lines
     text = pretty.decode("utf-8")
     lines = [ln for ln in text.splitlines() if ln.strip()]
-    (root / "sitemap.xml").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    (root / "sitemap.xml").write_text("
+".join(lines) + "
+", encoding="utf-8")
 
 
 def write_rss(root: Path, index: dict[str, Any]) -> None:
@@ -161,14 +194,14 @@ def write_rss(root: Path, index: dict[str, Any]) -> None:
 <rss version="2.0">
   <channel>
     <title>Le Radar MapTrotter</title>
-    <link>{SITE}/blog.html</link>
+    <link>{SITE}/blog</link>
     <description>Guides locaux, rencontres et spots authentiques — MapTrotter</description>
     <language>fr</language>
     <lastBuildDate>{last_build}</lastBuildDate>
     <image>
       <url>{SITE}/splash.png</url>
       <title>MapTrotter</title>
-      <link>{SITE}/blog.html</link>
+      <link>{SITE}/blog</link>
     </image>
 {chr(10).join(items_xml)}
   </channel>

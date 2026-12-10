@@ -106,8 +106,8 @@ def run_gates(
     if mt_count > 8:
         result.fail(f"MapTrotter mentions too many ({mt_count}; max 8)")
 
-    if not re.search(r"\[([^\]]+)\]\((/|/blog\.html)\)", body):
-        result.fail("missing internal link to / or /blog.html")
+    if not re.search(r"\[([^\]]+)\]\((/|/blog|/blog\.html)\)", body):
+        result.fail("missing internal link to / or /blog")
 
     for pat in BANNED_PATTERNS:
         if pat.search(body) or pat.search(title):

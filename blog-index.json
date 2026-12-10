@@ -2,7 +2,7 @@
   "version": 1,
   "updated": "2026-12-08",
   "urlScheme": "B2-A",
-  "urlPattern": "/blog/{slug}.html",
+  "urlPattern": "/blog/{slug}",
   "localeRule": "suffix optional: -fr / -en / -es (omit for default FR)",
   "posts": [
     {
@@ -23,7 +23,7 @@
         "Local Community"
       ],
       "readingMinutes": 6,
-      "path": "/blog/interactive-map-activities-sunshine-coast-en.html",
+      "path": "/blog/interactive-map-activities-sunshine-coast-en",
       "source": "/blog/posts/2026-12-08-interactive-map-activities-sunshine-coast-en.md",
       "status": "published",
       "image": "/splash.png",
@@ -47,7 +47,7 @@
         "australia"
       ],
       "readingMinutes": 5,
-      "path": "/blog/cosa-fare-stasera-a-townsville-da-soli-it.html",
+      "path": "/blog/cosa-fare-stasera-a-townsville-da-soli-it",
       "source": "/blog/posts/2026-12-04-cosa-fare-stasera-a-townsville-da-soli-it.md",
       "status": "published",
       "image": "/splash.png",
@@ -72,7 +72,7 @@
         "Reise-Tipps"
       ],
       "readingMinutes": 5,
-      "path": "/blog/locals-treffen-in-darwin.html",
+      "path": "/blog/locals-treffen-in-darwin",
       "source": "/blog/posts/2026-12-02-locals-treffen-in-darwin.md",
       "status": "published",
       "image": "/splash.png",
@@ -96,7 +96,7 @@
         "australie"
       ],
       "readingMinutes": 6,
-      "path": "/blog/coworking-nomades-digitaux-cairns.html",
+      "path": "/blog/coworking-nomades-digitaux-cairns",
       "source": "/blog/posts/2026-11-26-coworking-nomades-digitaux-cairns.md",
       "status": "published",
       "image": "/splash.png",
@@ -120,7 +120,7 @@
         "australia"
       ],
       "readingMinutes": 5,
-      "path": "/blog/miradores-escondidos-byron-bay-es.html",
+      "path": "/blog/miradores-escondidos-byron-bay-es",
       "source": "/blog/posts/2026-11-24-miradores-escondidos-byron-bay-es.md",
       "status": "published",
       "image": "/splash.png",
@@ -145,7 +145,7 @@
         "maptrotter"
       ],
       "readingMinutes": 5,
-      "path": "/blog/incontrare-locali-e-viaggiatori-a-launceston-it.html",
+      "path": "/blog/incontrare-locali-e-viaggiatori-a-launceston-it",
       "source": "/blog/posts/2026-11-19-incontrare-locali-e-viaggiatori-a-launceston-it.md",
       "status": "published",
       "image": "/splash.png",
@@ -169,7 +169,7 @@
         "local-tips"
       ],
       "readingMinutes": 6,
-      "path": "/blog/what-to-do-tonight-in-geelong-en.html",
+      "path": "/blog/what-to-do-tonight-in-geelong-en",
       "source": "/blog/posts/2026-11-17-what-to-do-tonight-in-geelong-en.md",
       "status": "published",
       "image": "/splash.png",
@@ -194,7 +194,7 @@
         "Community"
       ],
       "readingMinutes": 6,
-      "path": "/blog/interaktive-karte-aktivitaeten-in-hobart-de.html",
+      "path": "/blog/interaktive-karte-aktivitaeten-in-hobart-de",
       "source": "/blog/posts/2026-11-12-interaktive-karte-aktivitaeten-in-hobart-de.md",
       "status": "published",
       "image": "/splash.png",
@@ -219,7 +219,7 @@
         "Voyage"
       ],
       "readingMinutes": 6,
-      "path": "/blog/vues-panoramiques-gratuits-fremantle.html",
+      "path": "/blog/vues-panoramiques-gratuits-fremantle",
       "source": "/blog/posts/2026-11-10-vues-panoramiques-gratuits-fremantle.md",
       "status": "published",
       "image": "/splash.png",
@@ -243,7 +243,7 @@
         "vida-local"
       ],
       "readingMinutes": 6,
-      "path": "/blog/conocer-otros-expatriados-en-brisbane-es.html",
+      "path": "/blog/conocer-otros-expatriados-en-brisbane-es",
       "source": "/blog/posts/2026-11-05-conocer-otros-expatriados-en-brisbane-es.md",
       "status": "published",
       "image": "/splash.png",
@@ -267,7 +267,7 @@
         "off-the-beaten-track"
       ],
       "readingMinutes": 6,
-      "path": "/blog/parchi-nascosti-a-canberra-it.html",
+      "path": "/blog/parchi-nascosti-a-canberra-it",
       "source": "/blog/posts/2026-11-03-parchi-nascosti-a-canberra-it.md",
       "status": "published",
       "image": "/splash.png",
@@ -292,7 +292,7 @@
         "local-spots"
       ],
       "readingMinutes": 5,
-      "path": "/blog/last-minute-activities-in-adelaide-en.html",
+      "path": "/blog/last-minute-activities-in-adelaide-en",
       "source": "/blog/posts/2026-10-30-last-minute-activities-in-adelaide-en.md",
       "status": "published",
       "image": "/splash.png",
@@ -316,7 +316,7 @@
         "Reisetipps"
       ],
       "readingMinutes": 6,
-      "path": "/blog/langeweile-in-melbourne-was-tun-heute-abend-de.html",
+      "path": "/blog/langeweile-in-melbourne-was-tun-heute-abend-de",
       "source": "/blog/posts/2026-10-22-langeweile-in-melbourne-was-tun-heute-abend-de.md",
       "status": "published",
       "image": "/splash.png",
@@ -340,7 +340,7 @@
         "Bons plans"
       ],
       "readingMinutes": 5,
-      "path": "/blog/partager-adresse-afterworks-perth.html",
+      "path": "/blog/partager-adresse-afterworks-perth",
       "source": "/blog/posts/2026-10-20-partager-adresse-afterworks-perth.md",
       "status": "published",
       "image": "/splash.png",
@@ -362,7 +362,7 @@
         "locaux"
       ],
       "readingMinutes": 4,
-      "path": "/blog/rencontrer-voyageurs-ville.html",
+      "path": "/blog/rencontrer-voyageurs-ville",
       "source": "/blog/posts/2026-10-15-rencontrer-voyageurs-ville.md",
       "status": "published",
       "image": "/splash.png"
@@ -386,7 +386,7 @@
         "Alternative Guide"
       ],
       "readingMinutes": 6,
-      "path": "/blog/hidden-food-halls-newcastle-en.html",
+      "path": "/blog/hidden-food-halls-newcastle-en",
       "source": "/blog/posts/2026-10-15-hidden-food-halls-newcastle-en.md",
       "status": "published",
       "image": "/splash.png",
@@ -410,7 +410,7 @@
         "viajes"
       ],
       "readingMinutes": 6,
-      "path": "/blog/spots-street-art-locales-sydney-es.html",
+      "path": "/blog/spots-street-art-locales-sydney-es",
       "source": "/blog/posts/2026-10-15-spots-street-art-locales-sydney-es.md",
       "status": "published",
       "image": "/splash.png",
@@ -435,7 +435,7 @@
         "Community"
       ],
       "readingMinutes": 5,
-      "path": "/blog/maptrotter-gold-coast-it.html",
+      "path": "/blog/maptrotter-gold-coast-it",
       "source": "/blog/posts/2026-10-15-maptrotter-gold-coast-it.md",
       "status": "published",
       "image": "/splash.png",
