@@ -50,7 +50,8 @@ const bloc = (name, body) => {
   html = html.replace(re, (_, a, b) => `${a}\n${body.replace(/\n$/, '')}\n${b}`);
 };
 bloc('fonts', fonts);
-bloc('css', CSS);
+bloc('css', `<style>
+${CSS}</style>`);
 html = poserEditeur(html, readSite(ROOT).editeur);
 writeFileSync(path, html);
 console.log('legals.html', html.length, 'octets');
