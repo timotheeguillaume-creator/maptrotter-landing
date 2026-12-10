@@ -71,7 +71,7 @@ export function listeDialog(lang) {
 // pris par les deux icônes du bouton pause de l'accueil (home/template.html) : ne pas les reprendre ici.
 export const FORM_CSS = `.ls{display:grid;gap:12px}
 .ls label{font:600 15px/1.3 var(--sys)}
-.ls input[type=email]{width:100%;min-height:50px;padding:0 14px;border-radius:12px;border:1px solid rgba(255,255,255,.3);background:#0f161f;color:var(--texte);font:16px var(--sys)}
+.ls input[type=email]{width:100%;min-height:50px;padding:0 14px;border-radius:12px;border:1px solid rgba(255,255,255,.4);background:#0f161f;color:var(--texte);font:16px var(--sys)}
 .ls .ck{display:flex;gap:12px;align-items:center;min-height:44px;font-weight:400;color:var(--doux)}
 .ck input{flex:none;width:24px;height:24px;accent-color:var(--cyan)}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
