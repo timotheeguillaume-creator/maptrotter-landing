@@ -2,12 +2,15 @@
 import assert from 'node:assert/strict';
 import { handleWaitlist, WAITLIST_TTL_SECONDS } from './waitlist.js';
 import { resetRateLimit } from './core.js';
+import { CONSENT_VERSION } from '../scripts/lib/liste.mjs';
 
 const store = new Map();
 const puts = [];
+const calls = [];
 const kv = {
-  get: async (k) => store.get(k) ?? null,
-  put: async (k, v, opts) => { puts.push({ k, opts }); store.set(k, v); },
+  get: async (k) => { calls.push('get'); return store.get(k) ?? null; },
+  put: async (k, v, opts) => { calls.push('put'); puts.push({ k, opts }); store.set(k, v); },
+  delete: async (k) => { calls.push('delete'); store.delete(k); },
 };
 const env = { WAITLIST: kv };
 const post = (body, headers = {}, e = env) =>
@@ -24,14 +27,16 @@ let r = await post('email=Test%40Example.com&consent=1&lang=fr&website=');
 assert.equal(r.status, 303); assert.match(r.headers.get('location'), /\/fr\/bientot#merci$/);
 assert.ok(store.has('email:test@example.com'));
 const saved = JSON.parse(store.get('email:test@example.com'));
-assert.equal(saved.lang, 'fr'); assert.equal(saved.adult, true);
-assert.deepEqual(Object.keys(saved).sort(), ['adult', 'at', 'lang']); // ni IP, ni agent, rien d'autre
-ok('inscription, sans JavaScript : 303 vers #merci');
+assert.equal(saved.lang, 'fr'); assert.equal(saved.v, 1); assert.equal(CONSENT_VERSION, 1);
+assert.ok(!('adult' in saved));
+assert.deepEqual(Object.keys(saved).sort(), ['at', 'lang', 'v']); // ni IP, ni agent, rien d'autre
+ok('inscription, sans JavaScript : 303 vers #merci ; v: 1 (la version de la phrase cochée), plus de adult');
 
 // 2. Durée de vie : 18 mois posés sur chaque inscription.
-assert.equal(puts.at(-1).opts.expirationTtl, WAITLIST_TTL_SECONDS);
 assert.equal(WAITLIST_TTL_SECONDS, 548 * 86400);
-ok('expirationTtl de 18 mois posé');
+const firstAt = Date.parse(saved.at) / 1000;
+assert.ok(Math.abs(puts.at(-1).opts.expiration - (firstAt + WAITLIST_TTL_SECONDS)) <= 1);
+ok('expiration posée à 18 mois après la première inscription');
 
 // 3. Champ piège : même réponse, rien rangé.
 r = await post('email=a%40b.co&consent=1&lang=en&website=bot');
@@ -66,13 +71,48 @@ r = await post('email=json%40example.com&lang=en', json);
 assert.equal(r.status, 400); assert.deepEqual(await r.json(), { ok: false, error: 'consent' });
 ok('réponses JSON : succès, adresse, case');
 
-// 7. Adresse déjà là : même réponse, un seul rangement, date d'origine gardée (la durée de vie ne se renouvelle pas).
+// 7. Adresse déjà là : même réponse, même travail (une lecture, une écriture), date et version d'origine gardées,
+//    expiration calculée sur la date d'origine (elle ne se renouvelle pas).
 resetRateLimit();
-const before = puts.length; const at = store.get('email:json@example.com');
-r = await post('email=JSON%40example.com&consent=1&lang=en', json);
-assert.equal(r.status, 200); assert.deepEqual(await r.json(), { ok: true });
-assert.equal(puts.length, before); assert.equal(store.get('email:json@example.com'), at);
-ok('adresse déjà là : même réponse, rien de réécrit');
+{
+  const day = (n) => new Date(Date.UTC(2027, 0, 1) + n * 86400e3);
+  const e2 = { WAITLIST: kv };
+  calls.length = 0;
+  r = await post('email=same%40example.com&consent=1&lang=en', json, e2); // neuve (heure réelle : l'origine est posée à la main plus bas)
+  const newCalls = calls.slice();
+  store.set('email:same@example.com', JSON.stringify({ at: day(0).toISOString(), lang: 'fr', v: 1 }));
+  calls.length = 0; puts.length = 0;
+  r = await handleWaitlist(new Request('https://maptrotter.xyz/api/waitlist', {
+    method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded', ...json }, body: 'email=SAME%40example.com&consent=1&lang=en',
+  }), e2, { now: day(100) });
+  assert.equal(r.status, 200); assert.deepEqual(await r.json(), { ok: true });
+  assert.deepEqual(calls, newCalls, 'même suite d’appels au stockage pour une adresse neuve et une adresse déjà là');
+  assert.deepEqual(calls, ['get', 'put']);
+  assert.equal(JSON.parse(store.get('email:same@example.com')).at, day(0).toISOString());
+  assert.equal(JSON.parse(store.get('email:same@example.com')).lang, 'fr');
+  assert.equal(puts[0].opts.expiration, Math.floor(day(0).getTime() / 1000) + WAITLIST_TTL_SECONDS);
+}
+ok('adresse déjà là : même réponse, même travail (get puis put), date, langue et version d’origine gardées, expiration non renouvelée');
+
+// 7 bis. Se retirer : adresse présente et absente donnent la même réponse, même travail, sans case à cocher.
+resetRateLimit();
+store.set('email:gone@example.com', JSON.stringify({ at: new Date().toISOString(), lang: 'en', v: 1 }));
+calls.length = 0;
+r = await post('email=gone%40example.com&action=remove&lang=en', json);
+const presentCalls = calls.slice(); const presentBody = await r.json();
+assert.equal(r.status, 200); assert.deepEqual(presentBody, { ok: true, removed: true });
+assert.ok(!store.has('email:gone@example.com'));
+calls.length = 0;
+r = await post('email=never%40example.com&action=remove&lang=en', json);
+assert.equal(r.status, 200); assert.deepEqual(await r.json(), presentBody);
+assert.deepEqual(calls, presentCalls); assert.deepEqual(calls, ['delete']);
+r = await post('email=gone%40example.com&action=remove&lang=fr');
+assert.equal(r.status, 303); assert.match(r.headers.get('location'), /\/fr\/bientot#retiree$/);
+r = await post('email=pas-un-email&action=remove&lang=en', json);
+assert.equal(r.status, 400); // le contrôle de l'adresse ne dit rien de qui est inscrit
+r = await post('email=x%40y.com&action=remove&lang=en', json, {});
+assert.equal(r.status, 503); // éteinte : honnête
+ok('retrait : adresse présente ou absente = même réponse et même travail, sans case, 303 vers #retiree sans JavaScript');
 
 // 8. Débit : 5 par minute et par visiteur, la sixième est refusée ; un autre visiteur passe.
 resetRateLimit();
@@ -94,8 +134,15 @@ r = await post('email=lim%40example.com&consent=1&lang=en', ip('203.0.113.9'), {
 assert.equal(r.status, 429);
 ok('liaison WAITLIST_LIMITER : refus honoré');
 
-// 10. KV absent : « Réessaie plus tard », jamais un faux succès.
+// 10. KV absent (liste éteinte) : « Réessaie plus tard », jamais un faux succès, et rien de gardé.
 resetRateLimit();
+{
+  const rien = [];
+  const closed = { WAITLIST: undefined, __rien: rien };
+  r = await post('email=down%40example.com&consent=1&lang=en', json, closed);
+  assert.equal(r.status, 503); assert.deepEqual(await r.json(), { ok: false, error: 'down' });
+  assert.ok(!store.has('email:down@example.com'));
+}
 r = await post('email=down%40example.com&consent=1&lang=en', json, {});
 assert.equal(r.status, 503); assert.deepEqual(await r.json(), { ok: false, error: 'down' });
 r = await post('email=down%40example.com&consent=1&lang=fr', {}, {});

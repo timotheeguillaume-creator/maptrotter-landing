@@ -15,20 +15,6 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://maptrotter.xyz/en/"/>
   </url>
   <url>
-    <loc>https://maptrotter.xyz/soon</loc>
-    <lastmod>2026-12-10</lastmod>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://maptrotter.xyz/fr/bientot"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://maptrotter.xyz/soon"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://maptrotter.xyz/soon"/>
-  </url>
-  <url>
-    <loc>https://maptrotter.xyz/fr/bientot</loc>
-    <lastmod>2026-12-10</lastmod>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://maptrotter.xyz/fr/bientot"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://maptrotter.xyz/soon"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://maptrotter.xyz/soon"/>
-  </url>
-  <url>
     <loc>https://maptrotter.xyz/donnees-ouvertes</loc>
     <lastmod>2026-12-08</lastmod>
   </url>

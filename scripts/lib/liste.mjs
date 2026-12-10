@@ -3,6 +3,11 @@
 // Utilisé par scripts/build-home.mjs et scripts/build-soon.mjs. Le comportement est dans assets/js/liste.js.
 // Aucun chiffre, aucun compteur d'inscrits : rien de ce qui est affiché ici ne dit combien de personnes sont inscrites.
 
+// La version de la phrase cochée (TX.fr.consent et TX.en.consent). Le Worker la range avec chaque adresse (`v`) :
+// c'est la preuve de ce que la personne a accepté. À AUGMENTER (1 -> 2 -> ...) chaque fois que l'une des deux phrases
+// change, même d'un mot ; git garde le texte de chaque version. Ne jamais la baisser.
+export const CONSENT_VERSION = 1;
+
 export const TX = {
   fr: {
     soon: '/fr/bientot',
@@ -11,6 +16,9 @@ export const TX = {
     consent: 'J’ai 18 ans ou plus, et je veux bien recevoir un message à la sortie.',
     submit: 'Préviens-moi',
     privacy: 'Comment on garde ton adresse',
+    privacyHref: '/legals#liste-attente',
+    remove: 'Retirer mon adresse',
+    gone: 'Si ton adresse était dans la liste, elle n’y est plus.',
     close: 'Fermer',
     ok: 'C’est noté. On t’écrit une seule fois, le jour où ça s’allume.',
     email: 'Cette adresse ne ressemble pas à une adresse e-mail. Vérifie-la, puis réessaie.',
@@ -24,6 +32,9 @@ export const TX = {
     consent: 'I’m 18 or over, and I’m happy to get one message at launch.',
     submit: 'Tell me',
     privacy: 'How we keep your address',
+    privacyHref: '/legals#waiting-list',
+    remove: 'Remove my address',
+    gone: 'If your address was on the list, it’s gone.',
     close: 'Close',
     ok: 'Got it. We’ll write to you once, the day it lights up.',
     email: 'That doesn’t look like an email address. Check it and try again.',
@@ -40,7 +51,7 @@ const button = (label, fancy) => (fancy
   ? `<button class="cta" type="submit"><span class="cta-halo"></span><span class="cta-ring"><span class="cta-wide"><span class="cta-turn"></span></span><span class="cta-join"></span></span><span class="cta-label">${label}</span></button>`
   : `<button class="envoi" type="submit">${label}</button>`);
 
-// Le formulaire et ses quatre messages. Sans JavaScript : la page se recharge avec une ancre (#merci, #erreur-email,
+// Le formulaire et ses cinq messages. Sans JavaScript : la page se recharge avec une ancre (#merci, #retiree, #erreur-email,
 // #erreur-case, #plus-tard) et le message correspondant s'affiche (:target). Avec JavaScript : le même message, au même endroit.
 export function listeForm(lang, { fancy = false } = {}) {
   const t = TX[lang];
@@ -49,6 +60,7 @@ export function listeForm(lang, { fancy = false } = {}) {
 <p id="erreur-email" class="er" role="alert" tabindex="-1">${esc(t.email)}</p>
 <p id="erreur-case" class="er" role="alert" tabindex="-1">${esc(t.box)}</p>
 <p id="plus-tard" class="er" role="alert" tabindex="-1">${esc(t.later)}</p>
+<p id="retiree" role="status" tabindex="-1">${esc(t.gone)}</p>
 </div>
 <form class="ls" method="post" action="/api/waitlist">
 <input type="hidden" name="lang" value="${lang}">
@@ -57,7 +69,8 @@ export function listeForm(lang, { fancy = false } = {}) {
 <input id="ls-e" name="email" type="email" required maxlength="254" autocomplete="email" inputmode="email">
 <label class="ck"><input type="checkbox" name="consent" value="1" required><span>${esc(t.consent)}</span></label>
 ${button(t.submit, fancy)}
-<p class="pv"><a href="/legals#liste-attente">${t.privacy}</a></p>
+<button class="retire" type="submit" name="action" value="remove" formnovalidate>${t.remove}</button>
+<p class="pv"><a href="${t.privacyHref}">${t.privacy}</a></p>
 </form></div>`;
 }
 
@@ -77,6 +90,8 @@ export const FORM_CSS = `.ls{display:grid;gap:12px}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .envoi{min-height:52px;border:0;border-radius:15px;background:var(--corail);color:var(--encre);font:700 16px var(--sys);cursor:pointer}
 button.cta{justify-self:start;border:0;background:none;cursor:pointer}
+.retire{justify-self:start;min-height:44px;padding:0 4px;border:0;background:none;color:var(--doux);font:400 14px var(--sys);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.retire:hover{color:var(--texte)}
 .pv{font:400 13px/1.4 var(--sys)}.pv a{display:inline-block;padding:8px 0;color:var(--doux)}
 .ms p{display:none;margin-bottom:12px;font:500 16px/1.45 var(--sys);color:var(--texte)}
 .ms .er{color:#ffb4a8}

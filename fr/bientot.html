@@ -29,7 +29,7 @@
 <meta name="twitter:description" content="Maptrotter n’est pas encore sortie. Laisse ton adresse : on t’écrit une seule fois, le jour où ça s’allume. Premier terrain : Perth et l’Australie-Occidentale.">
 <meta name="twitter:image" content="https://maptrotter.xyz/og/home-fr.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://maptrotter.xyz/#organization","name":"Maptrotter","alternateName":"MapTrotter","url":"https://maptrotter.xyz/","logo":{"@type":"ImageObject","url":"https://maptrotter.xyz/assets/img/logo-512.png","width":512,"height":512},"email":"contact@maptrotter.xyz","description":"Maptrotter est une application de carte sociale pour voyageurs, en préparation. Premier terrain : l’Australie-Occidentale."},{"@type":"WebSite","@id":"https://maptrotter.xyz/#website","url":"https://maptrotter.xyz/","name":"Maptrotter","inLanguage":["fr","en"],"publisher":{"@id":"https://maptrotter.xyz/#organization"}}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","inLanguage":"fr","mainEntity":[{"@type":"Question","name":"Qu'est-ce que Maptrotter ?","acceptedAnswer":{"@type":"Answer","text":"Une application de carte sociale pour voyageurs. Ton avatar y est visible quand tu le décides, et autour de toi s'allument les gens, les jobs, les trajets et les plans de ce soir."}},{"@type":"Question","name":"Maptrotter est-elle disponible ?","acceptedAnswer":{"@type":"Answer","text":"Pas encore. L'app n'est ni sur Google Play ni sur l'App Store. Laisse ton adresse sur cette page : on t'écrit une seule fois, le jour où ça s'allume."}},{"@type":"Question","name":"Où l'app sera-t-elle lancée en premier ?","acceptedAnswer":{"@type":"Answer","text":"En Australie-Occidentale, avec Perth en premier, pour les backpackers et les titulaires d'un visa vacances-travail."}},{"@type":"Question","name":"Qui peut s'inscrire ?","acceptedAnswer":{"@type":"Answer","text":"Les personnes de 18 ans et plus."}},{"@type":"Question","name":"Que fait Maptrotter de mon adresse e-mail ?","acceptedAnswer":{"@type":"Answer","text":"Elle sert à t'écrire une seule fois, à la sortie de l'app. Elle est effacée 30 jours après ce message, et au plus tard 18 mois après ton inscription. Pour la faire retirer avant : contact@maptrotter.xyz."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","inLanguage":"fr","mainEntity":[{"@type":"Question","name":"Qu'est-ce que Maptrotter ?","acceptedAnswer":{"@type":"Answer","text":"Une application de carte sociale pour voyageurs. Ton avatar y est visible quand tu le décides, et autour de toi s'allument les gens, les jobs, les trajets et les plans de ce soir."}},{"@type":"Question","name":"Maptrotter est-elle disponible ?","acceptedAnswer":{"@type":"Answer","text":"Pas encore. L'app n'est ni sur Google Play ni sur l'App Store. Laisse ton adresse sur cette page : on t'écrit une seule fois, le jour où ça s'allume."}},{"@type":"Question","name":"Où l'app sera-t-elle lancée en premier ?","acceptedAnswer":{"@type":"Answer","text":"En Australie-Occidentale, avec Perth en premier, pour les backpackers et les titulaires d'un visa vacances-travail."}},{"@type":"Question","name":"Qui peut s'inscrire ?","acceptedAnswer":{"@type":"Answer","text":"Les personnes de 18 ans et plus."}},{"@type":"Question","name":"Que fait Maptrotter de mon adresse e-mail ?","acceptedAnswer":{"@type":"Answer","text":"Elle sert à t'écrire une seule fois, à la sortie de l'app. Elle est effacée 30 jours après ce message, et au plus tard 18 mois après ton inscription. Pour la retirer avant, c'est aussi simple que de la laisser : le bouton « Retirer mon adresse » sous le formulaire, ou un message à contact@maptrotter.xyz."}}]}</script>
 <!-- Page générée par scripts/build-soon.mjs. Polices, en-tête, pied et bouton : ceux de l'accueil (home/template.html). -->
 <script>
 // Montserrat, © 2024 The Montserrat.Git Project Authors, SIL Open Font License 1.1 : deux petits sous-ensembles latins, dans la page.
@@ -93,6 +93,8 @@ i{font-style:normal}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .envoi{min-height:52px;border:0;border-radius:15px;background:var(--corail);color:var(--encre);font:700 16px var(--sys);cursor:pointer}
 button.cta{justify-self:start;border:0;background:none;cursor:pointer}
+.retire{justify-self:start;min-height:44px;padding:0 4px;border:0;background:none;color:var(--doux);font:400 14px var(--sys);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.retire:hover{color:var(--texte)}
 .pv{font:400 13px/1.4 var(--sys)}.pv a{display:inline-block;padding:8px 0;color:var(--doux)}
 .ms p{display:none;margin-bottom:12px;font:500 16px/1.45 var(--sys);color:var(--texte)}
 .ms .er{color:#ffb4a8}
@@ -135,6 +137,7 @@ dd{margin-top:4px;font:400 15px/1.55 var(--sys);color:var(--doux)}
 <p id="erreur-email" class="er" role="alert" tabindex="-1">Cette adresse ne ressemble pas à une adresse e-mail. Vérifie-la, puis réessaie.</p>
 <p id="erreur-case" class="er" role="alert" tabindex="-1">Coche la case pour qu’on puisse t’écrire à la sortie.</p>
 <p id="plus-tard" class="er" role="alert" tabindex="-1">Ça ne marche pas pour l’instant. Réessaie plus tard.</p>
+<p id="retiree" role="status" tabindex="-1">Si ton adresse était dans la liste, elle n’y est plus.</p>
 </div>
 <form class="ls" method="post" action="/api/waitlist">
 <input type="hidden" name="lang" value="fr">
@@ -143,6 +146,7 @@ dd{margin-top:4px;font:400 15px/1.55 var(--sys);color:var(--doux)}
 <input id="ls-e" name="email" type="email" required maxlength="254" autocomplete="email" inputmode="email">
 <label class="ck"><input type="checkbox" name="consent" value="1" required><span>J’ai 18 ans ou plus, et je veux bien recevoir un message à la sortie.</span></label>
 <button class="cta" type="submit"><span class="cta-halo"></span><span class="cta-ring"><span class="cta-wide"><span class="cta-turn"></span></span><span class="cta-join"></span></span><span class="cta-label">Préviens-moi</span></button>
+<button class="retire" type="submit" name="action" value="remove" formnovalidate>Retirer mon adresse</button>
 <p class="pv"><a href="/legals#liste-attente">Comment on garde ton adresse</a></p>
 </form></div>
   <p class="ready">Prêt : l’app tourne en test sur Android. Pas prêt : les stores, la date de sortie, la version iPhone. On n’annonce pas de date tant qu’elle n’est pas sûre. Premier terrain : Perth et l’Australie-Occidentale, pour les gens de 18 ans et plus.</p>
@@ -152,7 +156,7 @@ dd{margin-top:4px;font:400 15px/1.55 var(--sys);color:var(--doux)}
 <dt>Maptrotter est-elle disponible ?</dt><dd>Pas encore. L'app n'est ni sur Google Play ni sur l'App Store. Laisse ton adresse sur cette page : on t'écrit une seule fois, le jour où ça s'allume.</dd>
 <dt>Où l'app sera-t-elle lancée en premier ?</dt><dd>En Australie-Occidentale, avec Perth en premier, pour les backpackers et les titulaires d'un visa vacances-travail.</dd>
 <dt>Qui peut s'inscrire ?</dt><dd>Les personnes de 18 ans et plus.</dd>
-<dt>Que fait Maptrotter de mon adresse e-mail ?</dt><dd>Elle sert à t'écrire une seule fois, à la sortie de l'app. Elle est effacée 30 jours après ce message, et au plus tard 18 mois après ton inscription. Pour la faire retirer avant : contact@maptrotter.xyz.</dd>
+<dt>Que fait Maptrotter de mon adresse e-mail ?</dt><dd>Elle sert à t'écrire une seule fois, à la sortie de l'app. Elle est effacée 30 jours après ce message, et au plus tard 18 mois après ton inscription. Pour la retirer avant, c'est aussi simple que de la laisser : le bouton « Retirer mon adresse » sous le formulaire, ou un message à contact@maptrotter.xyz.</dd>
   </dl>
 </main>
 <footer class="foot">

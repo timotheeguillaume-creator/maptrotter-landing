@@ -25,19 +25,29 @@
     dlg.querySelector('.x').addEventListener('click', function () { dlg.close(); });
   }
 
+  // Le bouton « Retirer mon adresse » : même formulaire, sans la case à cocher.
+  var gone = f.querySelector('.retire'), leaving = false;
+  if (gone) gone.addEventListener('click', function () { leaving = true; });
+
   f.noValidate = true;
   f.addEventListener('submit', function (e) {
     e.preventDefault();
+    var remove = leaving || (e.submitter && e.submitter.value === 'remove');
+    leaving = false;
     f.email.removeAttribute('aria-invalid');
     f.consent.removeAttribute('aria-invalid');
     if (!f.email.checkValidity()) return wrong('erreur-email', f.email);
-    if (!f.consent.checked) return wrong('erreur-case', f.consent);
-    var go = f.querySelector('[type=submit]');
+    if (!remove && !f.consent.checked) return wrong('erreur-case', f.consent);
+    var go = remove ? gone : f.querySelector('.cta, .envoi');
     go.setAttribute('aria-busy', 'true');
-    fetch(f.action, { method: 'POST', headers: { accept: 'application/json' }, body: new URLSearchParams(new FormData(f)) })
+    var data = new FormData(f);
+    if (remove) data.set('action', 'remove');
+    fetch(f.action, { method: 'POST', headers: { accept: 'application/json' }, body: new URLSearchParams(data) })
       .then(function (r) { return r.json(); })
       .then(function (j) {
-        if (j.ok) {
+        if (j.ok && j.removed) {
+          say('retiree').focus();
+        } else if (j.ok) {
           d.documentElement.classList.add('waited');
           say('merci').focus();
         } else if (j.error === 'email') wrong('erreur-email', f.email);

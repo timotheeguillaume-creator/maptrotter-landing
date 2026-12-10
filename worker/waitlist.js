@@ -1,8 +1,11 @@
 // Liste d'attente : POST /api/waitlist (formulaire de l'accueil, de /soon et de /fr/bientot).
 //
 // Stockage : un KV Cloudflare lié sous le nom WAITLIST (clé « email:<adresse en minuscules> »).
-// Ce qu'on garde : l'adresse, la date, la langue, et le fait que la personne a dit avoir 18 ans ou plus.
-// Jamais l'adresse IP ni l'agent utilisateur. Chaque inscription expire seule après 18 mois (`expirationTtl`).
+// Ce qu'on garde : l'adresse, la date, la langue, et `v`, la version de la phrase cochée (18 ans ou plus, un message à la
+// sortie : CONSENT_VERSION dans scripts/lib/liste.mjs, la preuve de ce que la personne a accepté).
+// Jamais l'adresse IP ni l'agent utilisateur. Chaque inscription expire seule 18 mois après la première (`expiration`).
+// Se retirer : le même formulaire, `action=remove` ; la réponse est la même que l'adresse y soit ou non.
+// Éteinte : sans KV lié (wrangler.jsonc, `node scripts/liste.mjs off`), le Worker répond « réessaie plus tard » et ne garde rien.
 // Plafond de débit : 5 demandes par minute et par visiteur (clé = adresse hachée, jamais en clair), avec la liaison
 // WAITLIST_LIMITER si elle est posée, et le compteur d'instance dans tous les cas.
 //
@@ -12,6 +15,7 @@
 // Une adresse déjà inscrite reçoit la même réponse qu'une nouvelle : on ne révèle pas qui est inscrit.
 
 import { overLimit } from './core.js';
+import { CONSENT_VERSION } from '../scripts/lib/liste.mjs';
 
 export const WAITLIST_LIMIT_PER_MINUTE = 5;
 export const WAITLIST_TTL_SECONDS = 548 * 86400; // 18 mois
@@ -22,13 +26,13 @@ const noStore = { 'cache-control': 'no-store', 'x-robots-tag': 'noindex' };
 function reply(request, lang, status, error) {
   const wantsJson = (request.headers.get('accept') || '').includes('application/json');
   if (wantsJson) {
-    const body = status === 200 ? { ok: true } : { ok: false, error };
+    const body = status === 200 ? (error === 'removed' ? { ok: true, removed: true } : { ok: true }) : { ok: false, error };
     const headers = { 'content-type': 'application/json; charset=utf-8', ...noStore };
     if (status === 429) headers['retry-after'] = '60';
     return new Response(JSON.stringify(body), { status, headers });
   }
   const base = lang === 'fr' ? '/fr/bientot' : '/soon';
-  const hash = { email: '#erreur-email', consent: '#erreur-case', rate: '#plus-tard', down: '#plus-tard' }[error] || '#merci';
+  const hash = { email: '#erreur-email', consent: '#erreur-case', rate: '#plus-tard', down: '#plus-tard', removed: '#retiree' }[error] || '#merci';
   return new Response(null, { status: 303, headers: { location: new URL(base + hash, request.url).toString(), ...noStore } });
 }
 
@@ -57,13 +61,31 @@ export async function handleWaitlist(request, env, { now } = {}) {
 
   const email = (form.get('email') || '').trim().toLowerCase();
   if (email.length > 254 || !EMAIL.test(email)) return reply(request, lang, 400, 'email');
+  const key = 'email:' + email;
+
+  // Se retirer : aussi simple que s'inscrire, sans case à cocher. Même travail et même réponse, l'adresse y soit ou non.
+  if (form.get('action') === 'remove') {
+    try {
+      await env.WAITLIST.delete(key);
+    } catch {
+      return reply(request, lang, 503, 'down');
+    }
+    return reply(request, lang, 200, 'removed');
+  }
+
   if (form.get('consent') !== '1') return reply(request, lang, 400, 'consent');
 
-  const key = 'email:' + email;
+  // Même travail pour une adresse neuve et pour une adresse déjà là : une lecture, une écriture. Une adresse déjà là garde
+  // sa date et sa version d'origine, et son expiration reste calculée sur la date d'origine (elle ne se renouvelle pas).
+  const nowDate = now || new Date();
   try {
-    if (!(await env.WAITLIST.get(key))) {
-      await env.WAITLIST.put(key, JSON.stringify({ at: (now || new Date()).toISOString(), lang, adult: true }), { expirationTtl: WAITLIST_TTL_SECONDS });
-    }
+    const before = await env.WAITLIST.get(key);
+    let record = null;
+    if (before) { try { record = JSON.parse(before); } catch { record = null; } }
+    const first = record && Date.parse(record.at) ? new Date(record.at) : nowDate;
+    const value = before && record ? before : JSON.stringify({ at: nowDate.toISOString(), lang, v: CONSENT_VERSION });
+    const expiration = Math.max(Math.floor(first.getTime() / 1000) + WAITLIST_TTL_SECONDS, Math.floor(nowDate.getTime() / 1000) + 60);
+    await env.WAITLIST.put(key, value, { expiration });
   } catch {
     return reply(request, lang, 503, 'down');
   }

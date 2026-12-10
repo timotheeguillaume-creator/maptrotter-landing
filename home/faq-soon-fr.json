@@ -40,7 +40,7 @@
       "name": "Que fait Maptrotter de mon adresse e-mail ?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Elle sert à t'écrire une seule fois, à la sortie de l'app. Elle est effacée 30 jours après ce message, et au plus tard 18 mois après ton inscription. Pour la faire retirer avant : contact@maptrotter.xyz."
+        "text": "Elle sert à t'écrire une seule fois, à la sortie de l'app. Elle est effacée 30 jours après ce message, et au plus tard 18 mois après ton inscription. Pour la retirer avant, c'est aussi simple que de la laisser : le bouton « Retirer mon adresse » sous le formulaire, ou un message à contact@maptrotter.xyz."
       }
     }
   ]

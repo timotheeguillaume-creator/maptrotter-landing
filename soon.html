@@ -29,7 +29,7 @@
 <meta name="twitter:description" content="Maptrotter has not launched yet. Leave your address: we write to you once, the day it lights up. First ground: Perth and Western Australia.">
 <meta name="twitter:image" content="https://maptrotter.xyz/og/home-en.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://maptrotter.xyz/#organization","name":"Maptrotter","alternateName":"MapTrotter","url":"https://maptrotter.xyz/","logo":{"@type":"ImageObject","url":"https://maptrotter.xyz/assets/img/logo-512.png","width":512,"height":512},"email":"contact@maptrotter.xyz","description":"Maptrotter is a social map app for travellers, in preparation. First ground: Western Australia."},{"@type":"WebSite","@id":"https://maptrotter.xyz/#website","url":"https://maptrotter.xyz/","name":"Maptrotter","inLanguage":["fr","en"],"publisher":{"@id":"https://maptrotter.xyz/#organization"}}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","inLanguage":"en","mainEntity":[{"@type":"Question","name":"What is Maptrotter?","acceptedAnswer":{"@type":"Answer","text":"A social map app for travellers. Your avatar is visible only when you decide, and around you light up the people, jobs, rides and plans for tonight."}},{"@type":"Question","name":"Is Maptrotter available yet?","acceptedAnswer":{"@type":"Answer","text":"Not yet. The app is not on Google Play or the App Store. Leave your address on this page: we write to you once, the day it lights up."}},{"@type":"Question","name":"Where will the app launch first?","acceptedAnswer":{"@type":"Answer","text":"In Western Australia, starting with Perth, for backpackers and working holiday visa holders."}},{"@type":"Question","name":"Who can sign up?","acceptedAnswer":{"@type":"Answer","text":"People aged 18 and over."}},{"@type":"Question","name":"What does Maptrotter do with my email address?","acceptedAnswer":{"@type":"Answer","text":"It is used to write to you once, when the app launches. It is erased 30 days after that message, and 18 months after you sign up at the latest. To have it removed sooner: contact@maptrotter.xyz."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","inLanguage":"en","mainEntity":[{"@type":"Question","name":"What is Maptrotter?","acceptedAnswer":{"@type":"Answer","text":"A social map app for travellers. Your avatar is visible only when you decide, and around you light up the people, jobs, rides and plans for tonight."}},{"@type":"Question","name":"Is Maptrotter available yet?","acceptedAnswer":{"@type":"Answer","text":"Not yet. The app is not on Google Play or the App Store. Leave your address on this page: we write to you once, the day it lights up."}},{"@type":"Question","name":"Where will the app launch first?","acceptedAnswer":{"@type":"Answer","text":"In Western Australia, starting with Perth, for backpackers and working holiday visa holders."}},{"@type":"Question","name":"Who can sign up?","acceptedAnswer":{"@type":"Answer","text":"People aged 18 and over."}},{"@type":"Question","name":"What does Maptrotter do with my email address?","acceptedAnswer":{"@type":"Answer","text":"It is used to write to you once, when the app launches. It is erased 30 days after that message, and 18 months after you sign up at the latest. Removing it sooner is as easy as leaving it: the “Remove my address” button under the form, or a message to contact@maptrotter.xyz."}}]}</script>
 <!-- Page générée par scripts/build-soon.mjs. Polices, en-tête, pied et bouton : ceux de l'accueil (home/template.html). -->
 <script>
 // Montserrat, © 2024 The Montserrat.Git Project Authors, SIL Open Font License 1.1 : deux petits sous-ensembles latins, dans la page.
@@ -93,6 +93,8 @@ i{font-style:normal}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .envoi{min-height:52px;border:0;border-radius:15px;background:var(--corail);color:var(--encre);font:700 16px var(--sys);cursor:pointer}
 button.cta{justify-self:start;border:0;background:none;cursor:pointer}
+.retire{justify-self:start;min-height:44px;padding:0 4px;border:0;background:none;color:var(--doux);font:400 14px var(--sys);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.retire:hover{color:var(--texte)}
 .pv{font:400 13px/1.4 var(--sys)}.pv a{display:inline-block;padding:8px 0;color:var(--doux)}
 .ms p{display:none;margin-bottom:12px;font:500 16px/1.45 var(--sys);color:var(--texte)}
 .ms .er{color:#ffb4a8}
@@ -135,6 +137,7 @@ dd{margin-top:4px;font:400 15px/1.55 var(--sys);color:var(--doux)}
 <p id="erreur-email" class="er" role="alert" tabindex="-1">That doesn’t look like an email address. Check it and try again.</p>
 <p id="erreur-case" class="er" role="alert" tabindex="-1">Tick the box so we can write to you at launch.</p>
 <p id="plus-tard" class="er" role="alert" tabindex="-1">It isn’t working right now. Please try again later.</p>
+<p id="retiree" role="status" tabindex="-1">If your address was on the list, it’s gone.</p>
 </div>
 <form class="ls" method="post" action="/api/waitlist">
 <input type="hidden" name="lang" value="en">
@@ -143,7 +146,8 @@ dd{margin-top:4px;font:400 15px/1.55 var(--sys);color:var(--doux)}
 <input id="ls-e" name="email" type="email" required maxlength="254" autocomplete="email" inputmode="email">
 <label class="ck"><input type="checkbox" name="consent" value="1" required><span>I’m 18 or over, and I’m happy to get one message at launch.</span></label>
 <button class="cta" type="submit"><span class="cta-halo"></span><span class="cta-ring"><span class="cta-wide"><span class="cta-turn"></span></span><span class="cta-join"></span></span><span class="cta-label">Tell me</span></button>
-<p class="pv"><a href="/legals#liste-attente">How we keep your address</a></p>
+<button class="retire" type="submit" name="action" value="remove" formnovalidate>Remove my address</button>
+<p class="pv"><a href="/legals#waiting-list">How we keep your address</a></p>
 </form></div>
   <p class="ready">Ready: the app runs in testing on Android. Not ready: the stores, a launch date, the iPhone version. We won’t announce a date until it’s certain. First ground: Perth and Western Australia, for people aged 18 and over.</p>
   <h2>Frequently asked questions</h2>
@@ -152,7 +156,7 @@ dd{margin-top:4px;font:400 15px/1.55 var(--sys);color:var(--doux)}
 <dt>Is Maptrotter available yet?</dt><dd>Not yet. The app is not on Google Play or the App Store. Leave your address on this page: we write to you once, the day it lights up.</dd>
 <dt>Where will the app launch first?</dt><dd>In Western Australia, starting with Perth, for backpackers and working holiday visa holders.</dd>
 <dt>Who can sign up?</dt><dd>People aged 18 and over.</dd>
-<dt>What does Maptrotter do with my email address?</dt><dd>It is used to write to you once, when the app launches. It is erased 30 days after that message, and 18 months after you sign up at the latest. To have it removed sooner: contact@maptrotter.xyz.</dd>
+<dt>What does Maptrotter do with my email address?</dt><dd>It is used to write to you once, when the app launches. It is erased 30 days after that message, and 18 months after you sign up at the latest. Removing it sooner is as easy as leaving it: the “Remove my address” button under the form, or a message to contact@maptrotter.xyz.</dd>
   </dl>
 </main>
 <footer class="foot">

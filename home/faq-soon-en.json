@@ -40,7 +40,7 @@
       "name": "What does Maptrotter do with my email address?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "It is used to write to you once, when the app launches. It is erased 30 days after that message, and 18 months after you sign up at the latest. To have it removed sooner: contact@maptrotter.xyz."
+        "text": "It is used to write to you once, when the app launches. It is erased 30 days after that message, and 18 months after you sign up at the latest. Removing it sooner is as easy as leaving it: the “Remove my address” button under the form, or a message to contact@maptrotter.xyz."
       }
     }
   ]
