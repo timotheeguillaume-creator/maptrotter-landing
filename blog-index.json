@@ -1,10 +1,35 @@
 {
   "version": 1,
-  "updated": "2026-12-08",
+  "updated": "2026-12-11",
   "urlScheme": "B2-A",
   "urlPattern": "/blog/{slug}.html",
   "localeRule": "suffix optional: -fr / -en / -es (omit for default FR)",
   "posts": [
+    {
+      "slug": "locales-y-viajeros-en-wollongong-es",
+      "title": "Locales y viajeros en Wollongong: cómo conectar lejos de las rutas típicas",
+      "description": "Descubre cómo conectar con locales y viajeros en Wollongong. Rincones de surf, cafeterías comunitarias y eventos costeros en New South Wales.",
+      "excerpt": "Encontrar un punto de encuentro entre **locales y viajeros en Wollongong** es sencillo si sales del circuito comercial y buscas las dinámicas comunitarias de la",
+      "date": "2026-12-11",
+      "dateModified": "2026-12-11",
+      "locale": "es",
+      "city": "Wollongong",
+      "cluster": "local-locaux-voyageurs-es",
+      "category": "Rencontres",
+      "tags": [
+        "Wollongong",
+        "Australia",
+        "comunidad",
+        "viajeros",
+        "surf"
+      ],
+      "readingMinutes": 6,
+      "path": "/blog/locales-y-viajeros-en-wollongong-es.html",
+      "source": "/blog/posts/2026-12-11-locales-y-viajeros-en-wollongong-es.md",
+      "status": "published",
+      "image": "/splash.png",
+      "keywordId": "es-wollongong-locaux-voyageurs-locals-travelers-01"
+    },
     {
       "slug": "interactive-map-activities-sunshine-coast-en",
       "title": "Interactive Map Activities in Sunshine Coast: Find Hidden Spots and Local Vibes",

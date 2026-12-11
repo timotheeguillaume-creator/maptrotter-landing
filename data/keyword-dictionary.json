@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-08",
+  "updated": "2026-12-11",
   "meta": {
     "product": "MapTrotter",
     "axes": {
@@ -156834,8 +156834,8 @@
       "spotType": null,
       "clusterId": "local-locaux-voyageurs-es",
       "priority": 5,
-      "usedCount": 0,
-      "lastUsed": null,
+      "usedCount": 1,
+      "lastUsed": "2026-12-11",
       "status": "active"
     },
     {
