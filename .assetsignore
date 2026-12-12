@@ -23,6 +23,4 @@ wrangler.toml
 home
 wrangler.preview.jsonc
 # >>> liste (écrit par scripts/liste.mjs : éteinte, les deux pages ne sont pas servies)
-soon.html
-fr/bientot.html
 # <<< liste

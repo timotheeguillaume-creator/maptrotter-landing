@@ -18,7 +18,7 @@
   // en `wrangler dev`, un KV local. Chaque inscription expire seule après 18 mois (worker/waitlist.js).
   // Liste éteinte : la ligne ci-dessous est en commentaire (rien n'est créé au déploiement) ; allumée : elle est active. Ne pas la changer à la main :
   // `node scripts/liste.mjs on|off|etat` (home/site.json) la pose, avec .assetsignore, sitemap.xml et le bouton de l'accueil.
-  // "kv_namespaces": [{ "binding": "WAITLIST" }],
+  "kv_namespaces": [{ "binding": "WAITLIST" }],
   "assets": {
     "directory": "./",
     "binding": "ASSETS",

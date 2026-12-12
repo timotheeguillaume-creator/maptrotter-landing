@@ -49,7 +49,7 @@ const LANGS = {
     cta: WAITLIST_LIVE ? 'Tell me when it launches' : 'Read our guides',
     ctaHref: WAITLIST_LIVE ? '/soon' : '/blog',
     caption: 'A drawn city at night, lighting up. Two friends meet in a square. A job on offer finds someone two streets away. In the evening, people arrive from everywhere for a gig. One tap on the surf world, and the coast lights up.',
-    l1: 'Your mates are here.', l2: 'A job two streets away.', l3: 'Tonight, it lights up here.', l4: 'Your world lights up.',
+    l1: 'Your mates are here.', l2: 'A job two streets away.', l3: 'Tonight, it lights up right here.', l4: 'Your world lights up.',
     pause: 'Pause the animation', footLabel: 'Footer', legal: 'Legal notice', open: 'Open data',
     openHref: '/open-data',
     orgDescription: 'Maptrotter is a social map app for travellers, in preparation. First ground: Western Australia.',
