@@ -112,4 +112,10 @@
     <loc>https://maptrotter.xyz/blog/maptrotter-gold-coast-it</loc>
     <lastmod>2026-10-15</lastmod>
   </url>
+  <url>
+    <loc>https://maptrotter.xyz/blog/locales-y-viajeros-en-wollongong-es.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
 </urlset>
