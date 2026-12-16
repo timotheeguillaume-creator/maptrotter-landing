@@ -1,10 +1,35 @@
 {
   "version": 1,
-  "updated": "2026-12-11",
+  "updated": "2026-12-16",
   "urlScheme": "B2-A",
   "urlPattern": "/blog/{slug}",
   "localeRule": "suffix optional: -fr / -en / -es (omit for default FR)",
   "posts": [
+    {
+      "slug": "clubs-caches-a-ballarat-vie-nocturne-locale",
+      "title": "Clubs cachés à Ballarat : où sortir loin des pièges à touristes",
+      "description": "Découvre les clubs cachés et spots alternatifs pour sortir la nuit à Ballarat. Fuis les foules touristiques et rejoins la vraie scène locale.",
+      "excerpt": "Pour dénicher des clubs cachés à Ballarat et éviter les pubs bondés de Sovereign Hill ou de Sturt Street, il faut explorer les ruelles historiques et les arrièr",
+      "date": "2026-12-16",
+      "dateModified": "2026-12-16",
+      "locale": "fr",
+      "city": "Ballarat",
+      "cluster": "voyageur-eviter-touristique-fr",
+      "category": "Spots",
+      "tags": [
+        "ballarat",
+        "vie nocturne",
+        "bars caches",
+        "australie",
+        "hors des sentiers battus"
+      ],
+      "readingMinutes": 6,
+      "path": "/blog/clubs-caches-a-ballarat-vie-nocturne-locale",
+      "source": "/blog/posts/2026-12-16-clubs-caches-a-ballarat-vie-nocturne-locale.md",
+      "status": "published",
+      "image": "/splash.png",
+      "keywordId": "fr-ballarat-eviter-touristique-spots-hidden-club-01"
+    },
     {
       "slug": "locales-y-viajeros-en-wollongong-es",
       "title": "Locales y viajeros en Wollongong: cómo conectar lejos de las rutas típicas",

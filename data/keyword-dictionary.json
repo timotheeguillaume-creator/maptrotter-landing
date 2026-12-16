@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-11",
+  "updated": "2026-12-16",
   "meta": {
     "product": "MapTrotter",
     "axes": {
@@ -26634,8 +26634,8 @@
       "spotType": "club",
       "clusterId": "voyageur-eviter-touristique-fr",
       "priority": 5,
-      "usedCount": 0,
-      "lastUsed": null,
+      "usedCount": 1,
+      "lastUsed": "2026-12-16",
       "status": "active"
     },
     {
