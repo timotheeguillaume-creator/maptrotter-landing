@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-16",
+  "updated": "2026-12-17",
   "meta": {
     "product": "MapTrotter",
     "axes": {
@@ -255590,8 +255590,8 @@
       "spotType": "marche",
       "clusterId": "voyageur-decouvrir-spot-de",
       "priority": 5,
-      "usedCount": 0,
-      "lastUsed": null,
+      "usedCount": 1,
+      "lastUsed": "2026-12-17",
       "status": "active"
     },
     {

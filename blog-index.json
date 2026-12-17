@@ -1,10 +1,35 @@
 {
   "version": 1,
-  "updated": "2026-12-16",
+  "updated": "2026-12-17",
   "urlScheme": "B2-A",
   "urlPattern": "/blog/{slug}",
   "localeRule": "suffix optional: -fr / -en / -es (omit for default FR)",
   "posts": [
+    {
+      "slug": "wo-findet-man-maerkte-in-toowoomba-de",
+      "title": "Märkte in Toowoomba entdecken: Frische Produkte, Kunsthandwerk & lokale Vibes",
+      "description": "Wo findet man Märkte in Toowoomba? Entdecke die besten Bauernmärkte, Kunsthandwerk und lokale Treffpunkte in der Garden City mit der MapTrotter-Community.",
+      "excerpt": "Märkte in Toowoomba findest du vor allem am Wochenende rund um das Stadtzentrum und historische Parks. Zu den bekanntesten Treffpunkten gehören die Toowoomba Fa",
+      "date": "2026-12-17",
+      "dateModified": "2026-12-17",
+      "locale": "de",
+      "city": "Toowoomba",
+      "cluster": "voyageur-decouvrir-spot-de",
+      "category": "Spots",
+      "tags": [
+        "Toowoomba",
+        "Märkte",
+        "Queensland",
+        "Reisetipps",
+        "Local Food"
+      ],
+      "readingMinutes": 6,
+      "path": "/blog/wo-findet-man-maerkte-in-toowoomba-de",
+      "source": "/blog/posts/2026-12-17-wo-findet-man-maerkte-in-toowoomba-de.md",
+      "status": "published",
+      "image": "/splash.png",
+      "keywordId": "de-toowoomba-decouvrir-spot-faq-where-spot-marche-01"
+    },
     {
       "slug": "clubs-caches-a-ballarat-vie-nocturne-locale",
       "title": "Clubs cachés à Ballarat : où sortir loin des pièges à touristes",
