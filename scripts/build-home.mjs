@@ -26,8 +26,11 @@ const LANGS = {
     ogDescription: 'La carte de là où tu es, avec les gens d’ici : tes potes, un job, un plan pour ce soir.',
     ogAlt: 'Maptrotter : une ville dessinée, la nuit, qui s’allume',
     home: 'Maptrotter, accueil', navLabel: 'Site', guides: 'Guides', otherLabel: 'English version',
-    h1: 'Allume<br>ta ville.',
-    sub: 'La carte de là où tu es, avec les gens d’ici&nbsp;: tes potes, un&nbsp;job, un plan pour ce&nbsp;soir.',
+    promises: [
+      ['Personne ne<br>trotte seul.', 'Tu viens d’arriver&nbsp;? Retrouve des voyageurs, un&nbsp;job à deux rues, un plan pour ce&nbsp;soir.'],
+      ['Allume<br>ta ville.', 'La carte de là où tu es, avec les gens d’ici&nbsp;: tes potes, un&nbsp;job, un plan pour ce&nbsp;soir.'],
+      ['Reste près<br>des tiens.', 'Tes potes, ta famille&nbsp;: vois où ils sont, quand ils choisissent de se montrer.'],
+    ],
     cta: WAITLIST_LIVE ? 'Préviens-moi au lancement' : 'Lire nos guides',
     ctaHref: WAITLIST_LIVE ? '/fr/bientot' : '/blog',
     caption: 'Une ville dessinée, la nuit, qui s’allume. Deux amis se rejoignent sur une place. Un job proposé trouve quelqu’un à deux rues. Le soir, des gens arrivent de partout pour un concert. Un appui sur le monde du surf, et la côte s’éclaire.',
@@ -44,8 +47,11 @@ const LANGS = {
     ogDescription: 'The map of where you are, with the people who are here: your mates, a job, something on tonight.',
     ogAlt: 'Maptrotter: a drawn city at night, lighting up',
     home: 'Maptrotter, home', navLabel: 'Site', guides: 'Guides', otherLabel: 'Version française',
-    h1: 'Light up<br>your city.',
-    sub: 'The map of where you are, with the people who are&nbsp;here: your mates, a&nbsp;job, something on&nbsp;tonight.',
+    promises: [
+      ['Nobody trots<br>alone.', 'Just landed? Find fellow travellers, a&nbsp;job two streets away, something on&nbsp;tonight.'],
+      ['Light up<br>your city.', 'The map of where you are, with the people who are&nbsp;here: your mates, a&nbsp;job, something on&nbsp;tonight.'],
+      ['Keep your<br>people close.', 'Your mates, your family: see where they are, when they choose to show&nbsp;up.'],
+    ],
     cta: WAITLIST_LIVE ? 'Tell me when it launches' : 'Read our guides',
     ctaHref: WAITLIST_LIVE ? '/soon' : '/blog',
     caption: 'A drawn city at night, lighting up. Two friends meet in a square. A job on offer finds someone two streets away. In the evening, people arrive from everywhere for a gig. One tap on the surf world, and the coast lights up.',
@@ -111,12 +117,12 @@ for (const [code, L] of Object.entries(LANGS)) {
   const vars = {
     LANG: code, HEAD: head(L), HOME: L.path, OTHER: other.path, OTHERLANG: L.other, OTHERUP: L.otherUp,
     CTA_HREF: L.ctaHref, CTA_LABEL: L.cta, OPEN: L.openHref,
-    'T.home': L.home, 'T.navLabel': L.navLabel, 'T.guides': L.guides, 'T.otherLabel': L.otherLabel, 'T.h1': L.h1, 'T.sub': L.sub,
+    'T.home': L.home, 'T.navLabel': L.navLabel, 'T.guides': L.guides, 'T.otherLabel': L.otherLabel, 'T.h1': L.promises.map(([h]) => `<span class="ph">${h}</span>`).join(' '), 'T.sub': L.promises.map(([, s]) => `<p class="sub ph">${s}</p>`).join(''),
     'T.caption': L.caption, 'T.l1': L.l1, 'T.l2': L.l2, 'T.l3': L.l3, 'T.l4': L.l4, 'T.pause': L.pause,
     'T.footLabel': L.footLabel, 'T.legal': L.legal, 'T.open': L.open,
     ...homePieces(code, WAITLIST_LIVE),
   };
-  const html = template.replace(/\/\*\[\/?[a-z]+\]\*\/\n/g, '').replace(/^[ \t]*\{\{(LISTE_\w+)\}\}\n/gm, (m, k) => (vars[k] ? m : '')).replace(/\{\{([^}]+)\}\}/g, (_, k) => {
+  const html = template.replace(/\/\*\[\/?[a-z]+\]\*\/\r?\n/g, '').replace(/^[ \t]*\{\{(LISTE_\w+)\}\}\n/gm, (m, k) => (vars[k] ? m : '')).replace(/\{\{([^}]+)\}\}/g, (_, k) => {
     if (!(k in vars)) throw new Error('variable inconnue : ' + k);
     return vars[k];
   });
