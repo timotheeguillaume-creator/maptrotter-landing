@@ -20,9 +20,9 @@ const WAITLIST_LIVE = readSite(ROOT).liste || process.argv.includes('--liste');
 const LANGS = {
   fr: {
     path: '/', other: 'en', otherUp: 'EN', locale: 'fr_FR', ogImage: `${SITE}/og/home-fr.png`,
-    title: 'Maptrotter, la carte des voyageurs : jobs, trajets, spots et soirées',
+    title: 'Maptrotter · Personne ne trotte seul. La carte des voyageurs',
     description: 'Maptrotter, la carte de là où tu es, avec les gens d’ici : tes potes, un job à deux rues, un plan pour ce soir. Pour les voyageurs en Australie. Bientôt sur Android.',
-    ogTitle: 'Maptrotter · Allume ta ville.',
+    ogTitle: 'Maptrotter · Personne ne trotte seul.',
     ogDescription: 'La carte de là où tu es, avec les gens d’ici : tes potes, un job, un plan pour ce soir.',
     ogAlt: 'Maptrotter : une ville dessinée, la nuit, qui s’allume',
     home: 'Maptrotter, accueil', navLabel: 'Site', guides: 'Guides', otherLabel: 'English version',
@@ -41,9 +41,9 @@ const LANGS = {
   },
   en: {
     path: '/en/', other: 'fr', otherUp: 'FR', locale: 'en_AU', ogImage: `${SITE}/og/home-en.png`,
-    title: 'Maptrotter, the map for travellers: jobs, mates, spots and nights out',
+    title: 'Maptrotter · Nobody trots alone. The map for travellers',
     description: 'Maptrotter is the map of where you are, with the people who are here: your mates, a job two streets away, something on tonight. Made for travellers in Australia. Coming soon to Android.',
-    ogTitle: 'Maptrotter · Light up your city.',
+    ogTitle: 'Maptrotter · Nobody trots alone.',
     ogDescription: 'The map of where you are, with the people who are here: your mates, a job, something on tonight.',
     ogAlt: 'Maptrotter: a drawn city at night, lighting up',
     home: 'Maptrotter, home', navLabel: 'Site', guides: 'Guides', otherLabel: 'Version française',
