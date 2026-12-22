@@ -1,10 +1,34 @@
 {
   "version": 1,
-  "updated": "2026-12-17",
+  "updated": "2026-12-22",
   "urlScheme": "B2-A",
   "urlPattern": "/blog/{slug}",
   "localeRule": "suffix optional: -fr / -en / -es (omit for default FR)",
   "posts": [
+    {
+      "slug": "itinerario-a-piedi-comunta-canberra-it",
+      "title": "Itinerario a piedi comunità a Canberra: scopri la capitale con gli occhi dei locali",
+      "description": "Passeggia per Canberra lontano dai soliti percorsi. Un itinerario a piedi per esplorare quartieri vivaci, incontrare gente del posto e condividere esperienze.",
+      "excerpt": "Organizzare un **itinerario a piedi comunità a Canberra** significa scoprire una capitale inaspettata, ricca di quartieri creativi, mercati di quartiere e spazi",
+      "date": "2026-12-22",
+      "dateModified": "2026-12-22",
+      "locale": "it",
+      "city": "Canberra",
+      "cluster": "voyageur-itineraire-it",
+      "category": "Guides",
+      "tags": [
+        "Canberra",
+        "Itinerario",
+        "Comunità",
+        "Australia"
+      ],
+      "readingMinutes": 6,
+      "path": "/blog/itinerario-a-piedi-comunta-canberra-it",
+      "source": "/blog/posts/2026-12-22-itinerario-a-piedi-comunta-canberra-it.md",
+      "status": "published",
+      "image": "/splash.png",
+      "keywordId": "it-canberra-itineraire-walking-tour-01"
+    },
     {
       "slug": "wo-findet-man-maerkte-in-toowoomba-de",
       "title": "Märkte in Toowoomba entdecken: Frische Produkte, Kunsthandwerk & lokale Vibes",
