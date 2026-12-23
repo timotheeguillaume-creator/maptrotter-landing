@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#1a222d">
-<title>Maptrotter, the map for travellers: jobs, mates, spots and nights out</title>
+<title>Maptrotter · Nobody trots alone. The map for travellers</title>
 <meta name="description" content="Maptrotter is the map of where you are, with the people who are here: your mates, a job two streets away, something on tonight. Made for travellers in Australia. Coming soon to Android.">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
 <link rel="canonical" href="https://maptrotter.xyz/en/">
@@ -20,14 +20,14 @@
 <meta property="og:locale" content="en_AU">
 <meta property="og:locale:alternate" content="fr_FR">
 <meta property="og:url" content="https://maptrotter.xyz/en/">
-<meta property="og:title" content="Maptrotter · Light up your city.">
+<meta property="og:title" content="Maptrotter · Nobody trots alone.">
 <meta property="og:description" content="The map of where you are, with the people who are here: your mates, a job, something on tonight.">
 <meta property="og:image" content="https://maptrotter.xyz/og/home-en.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Maptrotter: a drawn city at night, lighting up">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Maptrotter · Light up your city.">
+<meta name="twitter:title" content="Maptrotter · Nobody trots alone.">
 <meta name="twitter:description" content="The map of where you are, with the people who are here: your mates, a job, something on tonight.">
 <meta name="twitter:image" content="https://maptrotter.xyz/og/home-en.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://maptrotter.xyz/#organization","name":"Maptrotter","alternateName":"MapTrotter","url":"https://maptrotter.xyz/","logo":{"@type":"ImageObject","url":"https://maptrotter.xyz/assets/img/logo-512.png","width":512,"height":512},"email":"contact@maptrotter.xyz","description":"Maptrotter is a social map app for travellers, in preparation. First ground: Western Australia."},{"@type":"WebSite","@id":"https://maptrotter.xyz/#website","url":"https://maptrotter.xyz/","name":"Maptrotter","inLanguage":["fr","en"],"publisher":{"@id":"https://maptrotter.xyz/#organization"}}]}</script>
@@ -66,6 +66,28 @@ i{font-style:normal}
 .nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:10px;text-decoration:none;color:var(--doux);font:600 14px/1 var(--sys)}
 .nav .lang{border:1px solid rgba(255,255,255,.14);color:var(--texte)}
 .nav .guides{display:none}
+/* ---------- Le titre qui tourne (G1190) ----------
+   Trois promesses empilées dans la même case de grille : la case prend la hauteur de la plus haute, rien ne saute.
+   La première est visible sans script ni animation (HTML servi, mouvement réduit). Une seule animation par texte, transform et
+   opacity, 18 s pour trois promesses : 5,4 s de lecture stable chacune, 0,6 s pour passer de l'une à l'autre. Elle s'arrête au
+   survol et au focus du bloc, et avec tout le reste (.still : onglet caché, pause de la scène). */
+.rot,.subs{display:grid}
+.rot>.ph,.subs>.ph{grid-area:1/1;opacity:0}
+.rot>.ph:first-child,.subs>.ph:first-child{opacity:1}
+.rot>.ph{display:block;font-size:calc(var(--h)*var(--ph,1))}
+.rot>.ph+.ph,.subs>.ph+.ph{pointer-events:none}
+.rot>.ph:nth-child(2),.subs>.ph:nth-child(2){--ph:1}
+.rot>.ph:nth-child(1){--ph:.76}
+.rot>.ph:nth-child(3){--ph:.88}
+html[lang=en] .rot>.ph:nth-child(1){--ph:.72}   /* l'anglais est plus large : chaque promesse rentre dans 316 points */
+html[lang=en] .rot>.ph:nth-child(3){--ph:.7}
+.rot>.ph,.subs>.ph{animation:ph 18s linear infinite}
+.ph:nth-child(2){animation-delay:-12s}
+.ph:nth-child(3){animation-delay:-6s}
+@media (max-width:339px){html .hero{--h:44px}html[lang=en] main.hero{--h:38px}}   /* 320 points : le plus long rentre encore */
+@keyframes ph{0%,30%{opacity:1;transform:none}33.3%{opacity:0;transform:translateY(-10px)}96.7%{opacity:0;transform:translateY(10px)}100%{opacity:1;transform:none}}
+@media (hover:hover){.copy:hover .ph{animation-play-state:paused}}
+.copy:focus-within .ph{animation-play-state:paused}
 .hero{--h:clamp(50px,13.8vw,72px);flex:1;display:grid;align-content:start;width:100%;max-width:1440px;margin:0 auto}
 .copy{position:relative;z-index:1;padding:18px 22px 0;text-align:center}
 h1{font:900 var(--h)/.95 var(--titre);white-space:nowrap;text-transform:uppercase;letter-spacing:.005em;text-shadow:0 6px 0 rgba(0,0,0,.28)}
@@ -329,8 +351,8 @@ dialog::backdrop{background:rgba(8,12,18,.55)}
 </header>
 <main class="hero">
   <div class="copy">
-    <h1>Light up<br>your city.</h1>
-    <p class="sub">The map of where you are, with the people who are&nbsp;here: your mates, a&nbsp;job, something on&nbsp;tonight.</p>
+    <h1 class="rot"><span class="ph">Nobody trots<br>alone.</span> <span class="ph">Light up<br>your city.</span> <span class="ph">Keep your<br>people close.</span></h1>
+    <div class="subs"><p class="sub ph">Just landed? Find fellow travellers, a&nbsp;job two streets away, something on&nbsp;tonight.</p><p class="sub ph">The map of where you are, with the people who are&nbsp;here: your mates, a&nbsp;job, something on&nbsp;tonight.</p><p class="sub ph">Your mates, your family: see where they are, when they choose to show&nbsp;up.</p></div>
     <p class="actions">
       <a class="cta" href="/soon" data-open aria-haspopup="dialog"><span class="cta-halo"></span><span class="cta-ring"><span class="cta-wide"><span class="cta-turn"></span></span><span class="cta-join"></span></span><span class="cta-label">Tell me when it launches</span></a>
     </p>

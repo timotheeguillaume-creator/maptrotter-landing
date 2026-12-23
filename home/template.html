@@ -45,6 +45,28 @@ i{font-style:normal}
 .nav .lang{border:1px solid rgba(255,255,255,.14);color:var(--texte)}
 .nav .guides{display:none}
 /*[/top]*/
+/* ---------- Le titre qui tourne (G1190) ----------
+   Trois promesses empilées dans la même case de grille : la case prend la hauteur de la plus haute, rien ne saute.
+   La première est visible sans script ni animation (HTML servi, mouvement réduit). Une seule animation par texte, transform et
+   opacity, 18 s pour trois promesses : 5,4 s de lecture stable chacune, 0,6 s pour passer de l'une à l'autre. Elle s'arrête au
+   survol et au focus du bloc, et avec tout le reste (.still : onglet caché, pause de la scène). */
+.rot,.subs{display:grid}
+.rot>.ph,.subs>.ph{grid-area:1/1;opacity:0}
+.rot>.ph:first-child,.subs>.ph:first-child{opacity:1}
+.rot>.ph{display:block;font-size:calc(var(--h)*var(--ph,1))}
+.rot>.ph+.ph,.subs>.ph+.ph{pointer-events:none}
+.rot>.ph:nth-child(2),.subs>.ph:nth-child(2){--ph:1}
+.rot>.ph:nth-child(1){--ph:.76}
+.rot>.ph:nth-child(3){--ph:.88}
+html[lang=en] .rot>.ph:nth-child(1){--ph:.72}   /* l'anglais est plus large : chaque promesse rentre dans 316 points */
+html[lang=en] .rot>.ph:nth-child(3){--ph:.7}
+.rot>.ph,.subs>.ph{animation:ph 18s linear infinite}
+.ph:nth-child(2){animation-delay:-12s}
+.ph:nth-child(3){animation-delay:-6s}
+@media (max-width:339px){html .hero{--h:44px}html[lang=en] main.hero{--h:38px}}   /* 320 points : le plus long rentre encore */
+@keyframes ph{0%,30%{opacity:1;transform:none}33.3%{opacity:0;transform:translateY(-10px)}96.7%{opacity:0;transform:translateY(10px)}100%{opacity:1;transform:none}}
+@media (hover:hover){.copy:hover .ph{animation-play-state:paused}}
+.copy:focus-within .ph{animation-play-state:paused}
 .hero{--h:clamp(50px,13.8vw,72px);flex:1;display:grid;align-content:start;width:100%;max-width:1440px;margin:0 auto}
 .copy{position:relative;z-index:1;padding:18px 22px 0;text-align:center}
 h1{font:900 var(--h)/.95 var(--titre);white-space:nowrap;text-transform:uppercase;letter-spacing:.005em;text-shadow:0 6px 0 rgba(0,0,0,.28)}
@@ -285,8 +307,8 @@ h1{font:900 var(--h)/.95 var(--titre);white-space:nowrap;text-transform:uppercas
 </header>
 <main class="hero">
   <div class="copy">
-    <h1>{{T.h1}}</h1>
-    <p class="sub">{{T.sub}}</p>
+    <h1 class="rot">{{T.h1}}</h1>
+    <div class="subs">{{T.sub}}</div>
     <p class="actions">
       <a class="cta" href="{{CTA_HREF}}"{{CTA_ATTR}}><span class="cta-halo"></span><span class="cta-ring"><span class="cta-wide"><span class="cta-turn"></span></span><span class="cta-join"></span></span><span class="cta-label">{{CTA_LABEL}}</span></a>
     </p>
