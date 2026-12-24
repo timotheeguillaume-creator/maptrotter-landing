@@ -1,10 +1,35 @@
 {
   "version": 1,
-  "updated": "2026-12-22",
+  "updated": "2026-12-24",
   "urlScheme": "B2-A",
   "urlPattern": "/blog/{slug}",
   "localeRule": "suffix optional: -fr / -en / -es (omit for default FR)",
   "posts": [
+    {
+      "slug": "how-to-meet-travelers-in-perth-en",
+      "title": "How to Meet Travelers in Perth: Best Spots and Community Tips",
+      "description": "Looking for ways how to meet travelers in Perth? Discover social hostels, beachside meetups, cool neighborhood bars, and local spots to connect easily.",
+      "excerpt": "If you are wondering how to meet travelers in Perth, focus on the city's vibrant social hubs. Head to Northbridge for lively nightlife and communal bars, join s",
+      "date": "2026-12-24",
+      "dateModified": "2026-12-24",
+      "locale": "en",
+      "city": "Perth",
+      "cluster": "local-rencontre-en",
+      "category": "Rencontres",
+      "tags": [
+        "Perth",
+        "travelers",
+        "social spots",
+        "Australia",
+        "meetups"
+      ],
+      "readingMinutes": 6,
+      "path": "/blog/how-to-meet-travelers-in-perth-en",
+      "source": "/blog/posts/2026-12-24-how-to-meet-travelers-in-perth-en.md",
+      "status": "published",
+      "image": "/splash.png",
+      "keywordId": "en-perth-rencontre-faq-meet-local-01"
+    },
     {
       "slug": "itinerario-a-piedi-comunta-canberra-it",
       "title": "Itinerario a piedi comunità a Canberra: scopri la capitale con gli occhi dei locali",

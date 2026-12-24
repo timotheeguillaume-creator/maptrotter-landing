@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-22",
+  "updated": "2026-12-24",
   "meta": {
     "product": "MapTrotter",
     "axes": {
@@ -77314,8 +77314,8 @@
       "spotType": null,
       "clusterId": "local-rencontre-en",
       "priority": 5,
-      "usedCount": 0,
-      "lastUsed": null,
+      "usedCount": 1,
+      "lastUsed": "2026-12-24",
       "status": "active"
     },
     {
