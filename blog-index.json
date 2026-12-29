@@ -1,10 +1,35 @@
 {
   "version": 1,
-  "updated": "2026-12-24",
+  "updated": "2026-12-29",
   "urlScheme": "B2-A",
   "urlPattern": "/blog/{slug}",
   "localeRule": "suffix optional: -fr / -en / -es (omit for default FR)",
   "posts": [
+    {
+      "slug": "mapa-interactivo-actividades-adelaide-es",
+      "title": "Descubre Adelaide con un mapa interactivo: Actividades y spots locales",
+      "description": "Explora Adelaide a tu ritmo con un mapa interactivo. Encuentra actividades auténticas, rincones secretos y conecta con locales y viajeros sin rodeos.",
+      "excerpt": "¿Buscas qué hacer en Adelaide sin caer en las típicas trampas para turistas? Usar un **mapa interactivo** como el de MapTrotter te permite descubrir actividades",
+      "date": "2026-12-29",
+      "dateModified": "2026-12-29",
+      "locale": "es",
+      "city": "Adelaide",
+      "cluster": "voyageur-carte-interactive-es",
+      "category": "Guías",
+      "tags": [
+        "Adelaide",
+        "mapa interactivo",
+        "viajes",
+        "Australia",
+        "comunidad"
+      ],
+      "readingMinutes": 5,
+      "path": "/blog/mapa-interactivo-actividades-adelaide-es",
+      "source": "/blog/posts/2026-12-29-mapa-interactivo-actividades-adelaide-es.md",
+      "status": "published",
+      "image": "/splash.png",
+      "keywordId": "es-adelaide-carte-interactive-map-activities-01"
+    },
     {
       "slug": "how-to-meet-travelers-in-perth-en",
       "title": "How to Meet Travelers in Perth: Best Spots and Community Tips",
