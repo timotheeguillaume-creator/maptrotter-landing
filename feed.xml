@@ -5,12 +5,20 @@
     <link>https://maptrotter.xyz/blog</link>
     <description>Guides locaux, rencontres et spots authentiques — MapTrotter</description>
     <language>fr</language>
-    <lastBuildDate>Tue, 29 Dec 2026 16:20:52 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 31 Dec 2026 15:54:24 +0000</lastBuildDate>
     <image>
       <url>https://maptrotter.xyz/splash.png</url>
       <title>MapTrotter</title>
       <link>https://maptrotter.xyz/blog</link>
     </image>
+    <item>
+      <title>Nightlife et sorties à Sydney : bars authentiques et quartiers vivants</title>
+      <link>https://maptrotter.xyz/blog/nightlife-sorties-sydney-bars</link>
+      <guid isPermaLink="true">https://maptrotter.xyz/blog/nightlife-sorties-sydney-bars</guid>
+      <pubDate>Thu, 31 Dec 2026 08:00:00 +0000</pubDate>
+      <description>Découvre la nightlife et les meilleures sorties à Sydney : des pubs historiques de The Rocks aux bars décontractés de Newtown, explore la ville entre potes.</description>
+      <language>fr</language>
+    </item>
     <item>
       <title>Descubre Adelaide con un mapa interactivo: Actividades y spots locales</title>
       <link>https://maptrotter.xyz/blog/mapa-interactivo-actividades-adelaide-es</link>

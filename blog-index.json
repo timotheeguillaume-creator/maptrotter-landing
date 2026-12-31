@@ -1,10 +1,35 @@
 {
   "version": 1,
-  "updated": "2026-12-29",
+  "updated": "2026-12-31",
   "urlScheme": "B2-A",
   "urlPattern": "/blog/{slug}",
   "localeRule": "suffix optional: -fr / -en / -es (omit for default FR)",
   "posts": [
+    {
+      "slug": "nightlife-sorties-sydney-bars",
+      "title": "Nightlife et sorties à Sydney : bars authentiques et quartiers vivants",
+      "description": "Découvre la nightlife et les meilleures sorties à Sydney : des pubs historiques de The Rocks aux bars décontractés de Newtown, explore la ville entre potes.",
+      "excerpt": "Pour réussir ta nightlife et tes sorties à Sydney, mise sur la diversité des quartiers plutôt que sur les gros clubs tape-à-l'œil. Entre les pubs centenaires de",
+      "date": "2026-12-31",
+      "dateModified": "2026-12-31",
+      "locale": "fr",
+      "city": "Sydney",
+      "cluster": "amis-sortir-soir-fr",
+      "category": "Guides",
+      "tags": [
+        "sydney",
+        "bars",
+        "nightlife",
+        "sorties",
+        "australie"
+      ],
+      "readingMinutes": 6,
+      "path": "/blog/nightlife-sorties-sydney-bars",
+      "source": "/blog/posts/2026-12-31-nightlife-sorties-sydney-bars.md",
+      "status": "published",
+      "image": "/splash.png",
+      "keywordId": "fr-sydney-sortir-soir-nightlife-bar-01"
+    },
     {
       "slug": "mapa-interactivo-actividades-adelaide-es",
       "title": "Descubre Adelaide con un mapa interactivo: Actividades y spots locales",

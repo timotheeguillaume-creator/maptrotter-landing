@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-29",
+  "updated": "2026-12-31",
   "meta": {
     "product": "MapTrotter",
     "axes": {
@@ -748,8 +748,8 @@
       "spotType": "bar",
       "clusterId": "amis-sortir-soir-fr",
       "priority": 5,
-      "usedCount": 0,
-      "lastUsed": null,
+      "usedCount": 1,
+      "lastUsed": "2026-12-31",
       "status": "active"
     },
     {
